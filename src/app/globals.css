@@ -1,26 +1,140 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* American palette: navy field, Old Glory red, white, brass-gold stars.
+     Deliberately not the VA.gov / USWDS palette: this is an independent site. */
+  --color-ink: #0b1f3f; /* navy: text and dark surfaces */
+  --color-ink-soft: #2c3b55;
+  --color-mute: #56617a;
+  --color-paper: #ffffff;
+  --color-stone: #f5f2ea; /* parchment */
+  --color-hairline: #dde2ea;
+  --color-hairline-dark: #233a60;
+  --color-signal: #b31942; /* Old Glory red: white text only on top of it */
+  --color-signal-light: #cc2a4b;
+  --color-signal-deep: #861231;
+  --color-star: #f2c14e; /* gold: accents and links on navy only, never on white */
+  --color-danger: #b42318;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-franklin), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --tracking-display: -0.025em;
+  --tracking-eyebrow: 0.14em;
+
+  --radius-xs: 1px;
+  --radius-sm: 2px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@utility bg-signal-gradient {
+  background-image: linear-gradient(90deg, var(--color-signal) 0%, var(--color-signal-light) 100%);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@utility text-display {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  font-weight: 750;
+}
+
+/* Flag stripes (red, white, red). Decorative band under the independence bar and above the footer. */
+@utility flag-stripes {
+  height: 6px;
+  background-image: repeating-linear-gradient(180deg, var(--color-signal) 0 2px, var(--color-paper) 2px 4px);
+}
+
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.5rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-star);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Underline reveal used on editorial links. */
+@utility link-reveal {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 220ms cubic-bezier(0.2, 0, 0, 1);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Range input for the ROI calculator: hairline track, signal fill, square ink thumb. */
+.roi-range {
+  appearance: none;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+.roi-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-signal), var(--color-signal-light)) 0 0 / var(--fill, 0%) 100% no-repeat,
+    var(--color-hairline);
+}
+.roi-range::-moz-range-track {
+  height: 2px;
+  background: var(--color-hairline);
+}
+.roi-range::-moz-range-progress {
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-signal), var(--color-signal-light));
+}
+.roi-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  background: var(--color-ink);
+  border: 0;
+  border-radius: 0;
+  transition: transform 120ms;
+}
+.roi-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--color-ink);
+  border: 0;
+  border-radius: 0;
+}
+.roi-range:active::-webkit-slider-thumb {
+  transform: scale(1.25);
 }

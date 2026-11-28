@@ -1,0 +1,74 @@
+# Changes (ADRs, migrations, refactors, dependencies)
+
+Newest first. Each entry: date, agent, decision, why, consequences.
+
+---
+
+## ADR-012 · 2026-11-28 · Back-End Engineer · Accredited representative directory from VA's published lists
+**Decision:** `/accredited-representatives` (hub) and `/accredited-representatives/[state]` (50 states, DC, 5 territories) list VA-accredited VSO representatives, attorneys and claims agents. Source: VA OGC's four "Excel" downloads (POST `attorneyexcellist.asp`, `caexcellist.asp`, `repexcellist.asp`, `orgsexcellist.asp`), which are Windows-1252 HTML tables. VA refreshes them Mon/Wed/Fri evenings; there is no API.
+**Pipeline:** `scripts/sync-accreditation.ts` (npm `accreditation:sync`, also `prebuild --if-stale=12`) downloads, parses (`services/accreditation/parse.ts`), joins reps to VSOs on registration number, normalises ZIP/phone/state/date, rejects column changes and truncated lists (`MINIMUM_ROWS`), and writes `.data/accreditation.json` (gitignored: people's contact details never enter git). `services/accreditation/directory.ts` reads it with `readFileSync` (static prerender; `turbopackIgnore` stops whole-project tracing) and re-validates with Zod. Vercel Cron (`vercel.json`, Tue/Thu/Sat 11:00 UTC) hits `/api/cron/rebuild-directory`, which calls `VERCEL_DEPLOY_HOOK_URL`; a failed sync fails the build and the last good deployment stays live.
+**Privacy and trust:** only fields VA publishes; no per-person pages; searches run in the browser; removal requests go in `content/accreditation-suppressions.ts`; corrections go to VA OGC. No ads on directory pages. Sample fixture (`tests/fixtures/accreditation-snapshot.json`, `sample: true`, 555-01xx numbers) is used by E2E and dev without a snapshot, and the loader refuses sample data when `VERCEL_ENV=production`.
+**Also:** primary nav gains "Find a rep"; desktop nav now starts at `xl` (six links crowded the header at 1024px). Free help links to the directory; privacy policy gained a directory section. Sync dates display in U.S. Eastern time.
+**Data on 2026-11-28:** 8,738 VSO reps, 5,229 attorneys, 715 claims agents, 87 VSOs; 225 listings have no U.S. state.
+
+## ADR-011 · 2026-11-28 · Front-End Engineer · American visual identity (navy, Old Glory red, white, gold)
+**Decision:** Owner asked for a United States / veterans design. Tokens in `globals.css` now map `ink` to navy #0b1f3f, `signal` to Old Glory red #b31942 (gradient to #cc2a4b, hover `signal-deep` #861231), `stone` to parchment #f5f2ea, plus new `star` gold #f2c14e. Display type is Libre Franklin (`--font-display`, used by `text-display` and the wordmark); body stays Geist. New `flag-stripes` utility (red/white/red, 6px) sits under the independence bar and on top of the footer. Logo is a navy/red chevron V with a star in the notch; `Eyebrow` leads with a `Star` (red on light, gold on navy).
+**Contrast rules:** white text only on red CTAs (5.1:1+); red text is fine on white (6.7:1) but never on navy (2.4:1); gold is for navy backgrounds only.
+**Not done, on purpose:** no VA seal, federal seal, eagle insignia, USWDS look-alike or "official website of the United States government" banner. These would break the independence hard rule and AdSense's misrepresentation policy.
+
+## ADR-010 · 2026-11-26 · Senior Developer · Pivot: independent veterans-benefits site monetized by ads
+**Decision:** The site is about VA (veterans') benefits, not virtual assistants. All staffing routes, content, forms, booking service and the `consultation_requests` table were removed. Kept: design system, image-slot pipeline, analytics, CSP, proxy 404 pattern, rate limiting, chat engine, copy-lint, `.rag`.
+**New IA:** `/benefits/[slug]` hubs and `/guides/[slug]` how-tos (typed `Guide` records in `src/content/guides.ts` with sources, reviewer, status), `/tools/va-disability-calculator`, `/rates/disability-compensation`, trust pages (`/about`, `/editorial-policy`, `/advertising-disclosure`, `/privacy`, `/terms`, `/contact`, `/free-help`).
+**YMYL rules:** guides start as `status: "draft"` (visible "Draft, awaiting expert review" note, `noindex`, excluded from sitemap and assistant). Only a named reviewer in `src/content/reviewers.ts` can move a page to `reviewed`.
+**Data:** `src/content/rates/2026.ts` copied verbatim from VA.gov (effective 2025-12-01, retrieved 2026-11-26). VA had not published 2027 rates on that date. `services/va-math.ts` follows VA's explanation (whole person method, whole-number intermediate values, final round to 10). The bilateral factor is not implemented: VA's explainer page doesn't cover it and eCFR blocked automated fetches.
+**Ads:** `lib/ads/config.ts` placement allow-list (no ads on trust/legal/help pages, never in the calculator, ≤3 per page, fixed reserved heights), `AdSlot` lazy units, `/ads.txt` route, AdSense loader, Google consent tool + Consent Mode v2 defaults. CSP stays strict without ads; with `NEXT_PUBLIC_ADSENSE_CLIENT` set it allows any HTTPS script/frame/image/connect origin because Google publishes no fixed ad-serving host list.
+**Trust layer:** independence bar on every page, Veterans Crisis Line in every footer and in the chat panel.
+**Chat:** knowledge pack = VA rates + reviewed guides only; deterministic crisis detector on client and server runs before any model call or rate limit.
+**Consequences:** E2E builds with `NEXT_PUBLIC_ADS_PREVIEW=true`. Route-group folder kept as `(marketing)` (Windows lock prevented rename; groups don't affect URLs).
+
+## ADR-009 · 2026-11-26 · Back-End Engineer · Website assistant (Gemini) with layered rate limits
+**Decision:** `POST /api/chat` streams replies from Google Gemini (`@google/genai` 3.6.1, model via `GEMINI_MODEL`, default `gemini-3.8-flash`). Logic lives in `lib/chat/handler.ts` with injected deps; `route.ts` only wires them. Grounding comes from `services/chat-knowledge.ts`, built from `src/content/*`, so the bot can only quote published facts.
+**Rate limiting (10 layers):** request shape → same-origin + UA → honeypot + first-message timing → per-client burst/hour/day (hashed IP) → per-session cap (HMAC cookie) → session minting cap → one reply in flight per session (lock) → global daily message and token budget → `maxOutputTokens` 800. Policy in `services/chat-limits.ts`; thresholds via `CHAT_LIMIT_*` env.
+**Store:** `lib/rate-limit/` replaces the old in-memory limiter: `RateLimitStore` interface, memory store (dev/tests) and Upstash Redis store (atomic Lua scripts). Booking and apply actions moved onto it. The chat fails closed on Vercel production without Upstash.
+**Why:** Owner chose Gemini, Vercel and no Turnstile. Serverless memory is per instance, so production limits need a shared store; the global budget caps cost even under distributed abuse.
+**Consequences:** New env vars (see `.env.example`). Chat transcripts are not stored; privacy policy updated. `x-forwarded-for` first hop is trusted as the client IP: correct behind Vercel, not behind an arbitrary proxy.
+**Also:** Pricing table replaced by a stacked list below `md` (a wide table widened the mobile layout viewport and pushed fixed UI off-screen).
+
+## ADR-008 · 2026-11-26 · Senior Developer · 404s for unknown slugs via Proxy
+**Decision:** `src/proxy.ts` rewrites unknown `/roles/*`, `/insights/*`, `/industries/*` slugs to `/404`, using `isUnknownContentPath()` from `services/content.ts`.
+**Why:** With `cacheComponents`, the prerendered shell streams a 200 before `notFound()` runs, and `dynamicParams` is unavailable.
+**Consequences:** New dynamic sections must be added to `DYNAMIC_SECTIONS` and the proxy `matcher`.
+
+## ADR-007 · 2026-11-26 · Front-End Engineer · Image slots with branded fallbacks
+**Decision:** All photography goes through `EditorialImage` + `src/content/images.ts`. A slot renders its SVG fallback until `src` is set. Prompts and art direction live beside the slot.
+**Why:** No image-generation tool in the build environment, and the owner wants AI imagery. Fixed aspect boxes keep CLS at zero when images arrive.
+
+## ADR-006 · 2026-11-26 · Senior Developer · Analytics through dataLayer
+**Decision:** `lib/analytics.ts` exposes a typed `track()`; server-rendered CTAs use `data-track-location` and one delegated client listener. GA4 loads only when `NEXT_PUBLIC_GA_ID` is set.
+**Why:** Keeps CTAs as Server Components and stays vendor-neutral (GTM, GA4, Plausible).
+**Rule:** Never send personal data in event properties.
+
+## ADR-005 · 2026-11-26 · Senior Developer · Front-end-only phase
+**Decision:** Owner asked for no backend database yet. Supabase code stays in place but unconfigured; bookings use the in-memory repository and applications are validated but not stored.
+**Consequences:** Leads are lost on restart. Persistence is a launch blocker tracked in goals.md.
+**Also:** Shared `components/ui/form-field.tsx` extracted from the booking form for reuse by the apply form. Security headers and CSP added in `next.config.ts`. `@axe-core/playwright` added.
+
+## ADR-004 · 2026-11-26 · Back-End Engineer · Booking repository with in-memory fallback
+**Decision:** `src/services/booking.ts` takes a `BookingRepository` interface. `src/lib/supabase/booking-repository.ts` implements it against Supabase; an in-memory implementation is used when `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` are unset.
+**Why:** The site must build and run locally before a Supabase project exists, and the service must be unit-testable without network.
+**Consequences:** Bookings made without env vars are lost on restart. The server logs a warning once per process.
+
+## ADR-003 · 2026-11-26 · Senior Developer · Content as typed data, not MDX
+**Decision:** Roles, case studies and insights live in `src/content/*.ts` as typed records. Pages are generated with `generateStaticParams`.
+**Why:** Type-checked content, simple copy-lint coverage, and a clean path to moving records into Supabase later without changing components.
+**Consequences:** Long-form articles are limited to structured sections (heading + paragraphs). Revisit MDX if editors need rich formatting.
+
+## ADR-002 · 2026-11-26 · Senior Developer · Supabase schema v1
+**Migration:** `supabase/migrations/20261126000000_init.sql`
+- `consultation_requests`: lead capture, unique `idempotency_key`, RLS with anon insert only.
+- `project_memory`: `.rag/` entries with `vector(1536)` embedding, RLS with no anon access, `match_project_memory()` RPC.
+
+## ADR-001 · 2026-11-26 · Senior Developer · Project structure and dependencies
+- Moved `app/` to `src/app/`. Path alias `@/*` → `./src/*`.
+- Added: `zod@3`, `@supabase/supabase-js`. Dev: `vitest`, `@vitejs/plugin-react`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom`, `@playwright/test`, `tsx`, `@types/node@24`.
+- Kept the starter's `cacheComponents` and `partialPrefetching` flags. All request-time reads must be inside `<Suspense>`.

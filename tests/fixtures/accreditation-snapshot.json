@@ -1,0 +1,151 @@
+{
+  "syncedAt": "2026-11-28T11:00:00.000Z",
+  "source": "https://www.va.gov/ogc/apps/accreditation/index.asp",
+  "sample": true,
+  "people": [
+    {
+      "id": "900001",
+      "kind": "vso",
+      "firstName": "Alex",
+      "lastName": "Example",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32801",
+      "phone": "555-555-0101",
+      "accreditedOn": null,
+      "organizations": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "id": "900002",
+      "kind": "vso",
+      "firstName": "Blair",
+      "lastName": "Sample",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "phone": null,
+      "accreditedOn": null,
+      "organizations": [
+        "S01"
+      ]
+    },
+    {
+      "id": "900003",
+      "kind": "vso",
+      "firstName": "Casey",
+      "lastName": "Placeholder",
+      "city": "Tampa",
+      "state": "FL",
+      "zip": "33602",
+      "phone": "555-555-0103",
+      "accreditedOn": null,
+      "organizations": [
+        "S02"
+      ]
+    },
+    {
+      "id": "900004",
+      "kind": "vso",
+      "firstName": "Dana",
+      "lastName": "Testcase",
+      "city": "Miami",
+      "state": "FL",
+      "zip": "33101",
+      "phone": "555-555-0104",
+      "accreditedOn": null,
+      "organizations": [
+        "S03"
+      ]
+    },
+    {
+      "id": "900005",
+      "kind": "attorney",
+      "firstName": "Emery",
+      "lastName": "Fixture",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32801",
+      "phone": "555-555-0105",
+      "accreditedOn": "2019-04-02",
+      "organizations": []
+    },
+    {
+      "id": "900006",
+      "kind": "agent",
+      "firstName": "Finley",
+      "lastName": "Mockdata",
+      "city": "Jacksonville",
+      "state": "FL",
+      "zip": "32202",
+      "phone": "555-555-0106",
+      "accreditedOn": "2023-09-18",
+      "organizations": []
+    },
+    {
+      "id": "900007",
+      "kind": "vso",
+      "firstName": "Gray",
+      "lastName": "Example",
+      "city": "Austin",
+      "state": "TX",
+      "zip": "78701",
+      "phone": "555-555-0107",
+      "accreditedOn": null,
+      "organizations": [
+        "S01"
+      ]
+    },
+    {
+      "id": "900008",
+      "kind": "attorney",
+      "firstName": "Harper",
+      "lastName": "Sample",
+      "city": "Houston",
+      "state": "TX",
+      "zip": "77002",
+      "phone": null,
+      "accreditedOn": "2015-06-04",
+      "organizations": []
+    },
+    {
+      "id": "900009",
+      "kind": "vso",
+      "firstName": "Indy",
+      "lastName": "Overseas",
+      "city": null,
+      "state": null,
+      "zip": null,
+      "phone": null,
+      "accreditedOn": null,
+      "organizations": [
+        "S01"
+      ]
+    }
+  ],
+  "organizations": [
+    {
+      "poa": "S01",
+      "name": "Sample Veterans Organization",
+      "phone": "555-555-0190",
+      "city": "Washington",
+      "state": "DC"
+    },
+    {
+      "poa": "S02",
+      "name": "Example State Veterans Office",
+      "phone": "555-555-0191",
+      "city": "Tallahassee",
+      "state": "FL"
+    },
+    {
+      "poa": "S03",
+      "name": "Fixture Service League",
+      "phone": null,
+      "city": null,
+      "state": null
+    }
+  ]
+}

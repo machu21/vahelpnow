@@ -1,0 +1,116 @@
+import { describe, expect, it } from "vitest";
+import { RATES_2026 } from "@/content/rates/2026";
+import { DEPENDENT_RATINGS, DEPENDENT_STATUSES } from "@/content/rates/types";
+import { combineRatings, estimateMonthlyPayment, formatUsd, type Household } from "@/services/va-math";
+
+const alone: Household = { spouse: false, spouseAidAndAttendance: false, parents: 0, childrenUnder18: 0, childrenInSchool: 0 };
+
+describe("combineRatings (VA whole person method)", () => {
+  it.each([
+    // Worked examples from https://www.va.gov/disability/about-disability-ratings/
+    [[50, 30], 65, 70],
+    [[50, 30, 10], 69, 70],
+    [[10, 10], 19, 20],
+    // Order of entry does not matter.
+    [[30, 50], 65, 70],
+    [[60, 40, 20], 81, 80],
+    [[100, 50], 100, 100],
+    [[40], 40, 40],
+    [[], 0, 0],
+    [[0, 0], 0, 0],
+  ])("combines %j to %i, rounded %i", (ratings, exact, combined) => {
+    expect(combineRatings(ratings)).toEqual({ exact, combined });
+  });
+
+  it("rounds values ending in 5 up and 1–4 down", () => {
+    expect(combineRatings([50, 30]).combined).toBe(70); // 65
+    expect(combineRatings([40, 10]).combined).toBe(50); // 46
+    expect(combineRatings([30, 10]).combined).toBe(40); // 37
+    expect(combineRatings([20, 10]).combined).toBe(30); // 28
+    expect(combineRatings([10, 10, 10]).combined).toBe(30); // 27 (19 then 27.1 -> 27)
+  });
+
+  it("never exceeds 100 with many high ratings", () => {
+    expect(combineRatings([90, 90, 90, 90, 90]).combined).toBe(100);
+  });
+
+  it("rejects ratings that are not 0–100 in steps of 10", () => {
+    expect(() => combineRatings([15])).toThrow(RangeError);
+    expect(() => combineRatings([110])).toThrow(RangeError);
+    expect(() => combineRatings([-10])).toThrow(RangeError);
+  });
+});
+
+describe("estimateMonthlyPayment (2026 rates)", () => {
+  it("uses the flat rate at 10% and 20% regardless of dependents", () => {
+    expect(estimateMonthlyPayment(10, alone, RATES_2026).monthly).toBe(180.42);
+    expect(estimateMonthlyPayment(20, { ...alone, spouse: true, childrenUnder18: 3 }, RATES_2026).monthly).toBe(356.66);
+  });
+
+  it("returns 0 for a 0% rating", () => {
+    expect(estimateMonthlyPayment(0, alone, RATES_2026).monthly).toBe(0);
+  });
+
+  it.each([
+    [70, { ...alone, spouse: true }, 1961.45],
+    [100, alone, 3938.58],
+    [30, { ...alone, parents: 2 as const }, 656.47],
+    [50, { ...alone, spouse: true, childrenUnder18: 1 }, 1322.9],
+  ])("matches VA's published row for %i%% %j", (rating, household, expected) => {
+    expect(estimateMonthlyPayment(rating as 30 | 50 | 70 | 100, household, RATES_2026).monthly).toBe(expected);
+  });
+
+  it("adds each additional child and Aid and Attendance from the added-amounts table", () => {
+    // 100%, spouse + 1 child base 4318.99; +2 more children under 18 at 109.11; +1 school child 352.45; + A&A 201.41
+    const result = estimateMonthlyPayment(100, { spouse: true, spouseAidAndAttendance: true, parents: 0, childrenUnder18: 3, childrenInSchool: 1 }, RATES_2026);
+    expect(result.monthly).toBe(Math.round((4318.99 + 2 * 109.11 + 352.45 + 201.41) * 100) / 100);
+    expect(result.lines).toHaveLength(4);
+  });
+
+  it("flags the approximation when the only children are in school", () => {
+    const result = estimateMonthlyPayment(60, { ...alone, childrenInSchool: 2 }, RATES_2026);
+    expect(result.monthly).toBe(Math.round((1523.02 + 211) * 100) / 100);
+    expect(result.notes.join(" ")).toMatch(/may differ/);
+  });
+
+  it("ignores Aid and Attendance without a spouse", () => {
+    expect(estimateMonthlyPayment(70, { ...alone, spouseAidAndAttendance: true }, RATES_2026).monthly).toBe(1808.45);
+  });
+
+  it("rejects invalid child counts", () => {
+    expect(() => estimateMonthlyPayment(50, { ...alone, childrenUnder18: -1 }, RATES_2026)).toThrow(RangeError);
+    expect(() => estimateMonthlyPayment(50, { ...alone, childrenUnder18: 1.5 }, RATES_2026)).toThrow(RangeError);
+  });
+});
+
+describe("rate table integrity", () => {
+  it("is dated and sourced from VA.gov", () => {
+    expect(RATES_2026.effectiveDate).toBe("2025-12-01");
+    expect(RATES_2026.sourceUrl).toMatch(/^https:\/\/www\.va\.gov\//);
+  });
+
+  it("pays more at every higher rating, for every household row", () => {
+    for (const status of DEPENDENT_STATUSES) {
+      const amounts = DEPENDENT_RATINGS.map((rating) => RATES_2026.byStatus[rating][status]);
+      expect([...amounts].sort((a, b) => a - b)).toEqual(amounts);
+    }
+    expect(RATES_2026.lowRatings[10]).toBeLessThan(RATES_2026.lowRatings[20]);
+    expect(RATES_2026.lowRatings[20]).toBeLessThan(RATES_2026.byStatus[30].alone);
+  });
+
+  it("pays more with each added dependent within a rating", () => {
+    for (const rating of DEPENDENT_RATINGS) {
+      const row = RATES_2026.byStatus[rating];
+      expect(row.spouse).toBeGreaterThan(row.alone);
+      expect(row.spouse_2_parents).toBeGreaterThan(row.spouse_1_parent);
+      expect(row.child_spouse).toBeGreaterThan(row.child);
+    }
+  });
+});
+
+describe("formatUsd", () => {
+  it("formats with and without cents", () => {
+    expect(formatUsd(1961.45)).toBe("$1,961.45");
+    expect(formatUsd(3938.58, { cents: false })).toBe("$3,939");
+  });
+});

@@ -1,0 +1,51 @@
+# Goals
+
+Status: `[ ]` open · `[~]` in progress · `[x]` done and passed the Test Engineer gate.
+
+**Product (since 2026-11-26):** independent veterans-benefits information site, monetized with display ads. Organic traffic only. Campaign brief: `docs/campaign-plan.md`. Ads runbook: `docs/ads-operations.md`.
+
+## Campaign targets (12 weeks from launch)
+- Organic sessions ≥ 3,000/month by week 12 (GA4 + Search Console)
+- AdSense approved by week 6
+- 25 reviewed pages; pages/session ≥ 1.6; CLS < 0.1 with ads on
+- Accuracy: corrections closed ≤ 5 business days
+
+## Build: done
+- [x] Staffing product removed; engine kept (ADR-010)
+- [x] Trust layer: independence bar, crisis line on every page, About / Editorial policy / Ad disclosure / Privacy / Terms / Contact / Free help
+- [x] Guide content model with sources, reviewer, draft status; drafts noindexed and excluded from sitemap and assistant
+- [x] 4 benefit hubs + 4 guides written as drafts from verified VA.gov pages
+- [x] VA disability calculator (VA whole person method) + 2026 rates page from VA.gov data
+- [x] Ad placements, reserved space, ads.txt, AdSense loader, consent defaults, ad-aware CSP
+- [x] Chat repurposed: rates + reviewed guides only, crisis detector before any model call
+- [x] Unit + E2E (desktop and phone), axe, CLS and phone-overflow checks
+- [x] Accredited representative directory: VA lists synced before each build, state pages, client finder, no ads (2026-11-28)
+- [x] American visual identity: navy/red/white/gold, flag stripes, star logo, Libre Franklin display (2026-11-28)
+
+## Owner actions (blocking launch)
+- [ ] Name the reviewer (veteran or VA-accredited rep) and add them to `src/content/reviewers.ts`
+- [ ] Reviewer signs off the 8 draft pages and the 2026 rate table (`verifiedBy`)
+- [ ] Brand-name decision (risk: "VA" in the name)
+- [ ] Counsel review of Privacy and Terms (drafts)
+- [ ] Create AdSense, GA4, Search Console accounts; set env vars (`.env.example`)
+- [ ] Directory: create a Vercel deploy hook, set `VERCEL_DEPLOY_HOOK_URL` and `CRON_SECRET`; confirm VA's download works from Vercel's build servers
+- [ ] Counsel: confirm republishing VA's accreditation lists (names, cities, phones) and the removal process
+- [ ] Replace the 2026 rate table when VA publishes the December 1, 2026 rates
+- [ ] Generate images (`npm run images:prompts`) and set `src` on each slot
+
+## Content backlog (from the campaign calendar)
+- [ ] Hubs: pension, DIC/survivors, VR&E
+- [ ] Guides: increases, secondary conditions, PACT Act claims, Higher-Level Review, Supplemental Claim, Board Appeal (each with verified deadlines)
+- [ ] State benefits pages, top 5 states
+- [ ] Bilateral factor in the calculator (needs a verified source)
+
+## Phase 2
+- [ ] Newsletter signup (provider choice; needs a backend endpoint)
+- [ ] Reviewer bio pages `/reviewers/[slug]` (add when the first reviewer exists)
+- [ ] Mediavine/Raptive migration when traffic qualifies
+
+## Quality gate
+- [x] `tsc --noEmit` clean
+- [x] Vitest suite green
+- [x] `next build` green
+- [x] Playwright E2E green (desktop + phone)
