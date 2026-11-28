@@ -131,3 +131,17 @@ describe("directory fixture and loader", () => {
     vi.unstubAllEnvs();
   });
 });
+
+describe("proxy 404s", () => {
+  it("rewrites unknown slugs to a path no route serves (not /404, which Vercel returns with a 200)", async () => {
+    const { proxy, UNMATCHED_PATH } = await import("@/proxy");
+    const { NextRequest } = await import("next/server");
+    expect(UNMATCHED_PATH).not.toBe("/404");
+    expect(listPublicPaths()).not.toContain(UNMATCHED_PATH);
+    for (const path of ["/guides/nope", "/benefits/nope", "/accredited-representatives/atlantis"]) {
+      const response = proxy(new NextRequest(`https://example.test${path}`));
+      expect(response.headers.get("x-middleware-rewrite"), path).toBe(`https://example.test${UNMATCHED_PATH}`);
+    }
+    expect(proxy(new NextRequest("https://example.test/accredited-representatives/texas")).headers.get("x-middleware-rewrite")).toBeNull();
+  });
+});
