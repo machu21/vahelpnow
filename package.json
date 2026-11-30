@@ -15,7 +15,8 @@
     "rag": "tsx scripts/rag-query.ts",
     "rag:sync": "tsx scripts/rag-query.ts --sync",
     "images:prompts": "tsx scripts/image-prompts.ts",
-    "accreditation:sync": "tsx scripts/sync-accreditation.ts"
+    "accreditation:sync": "tsx scripts/sync-accreditation.ts",
+    "images:generate": "tsx scripts/generate-images.ts"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
@@ -40,6 +41,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "jsdom": "^31.0.1",
+    "sharp": "^0.35.5",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5",

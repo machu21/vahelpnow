@@ -11,7 +11,7 @@ import { SITE } from "@/content/site";
 import { formatDate, guideJsonLd, guidePath, serializeJsonLd } from "@/services/content";
 import type { Guide } from "@/types/domain";
 
-const CATEGORY_LABELS: Readonly<Record<Guide["category"], string>> = {
+export const CATEGORY_LABELS: Readonly<Record<Guide["category"], string>> = {
   disability: "Disability",
   "health-care": "Health care",
   education: "Education",
@@ -25,14 +25,14 @@ function ReviewStatus({ guide }: { readonly guide: Guide }) {
   const reviewer = getReviewer(guide.reviewerSlug);
   if (guide.status === "reviewed" && reviewer && guide.reviewedOn) {
     return (
-      <p className="text-sm text-ink-soft">
-        Reviewed by <span className="font-semibold text-ink">{reviewer.name}</span>, {reviewer.credentials}, on {formatDate(guide.reviewedOn)}. Updated{" "}
+      <p className="text-sm text-paper/75">
+        Reviewed by <span className="font-semibold text-paper">{reviewer.name}</span>, {reviewer.credentials}, on {formatDate(guide.reviewedOn)}. Updated{" "}
         {formatDate(guide.updatedOn)}.
       </p>
     );
   }
   return (
-    <p role="note" className="border-l-2 border-signal bg-stone px-4 py-3 text-sm">
+    <p role="note" className="border-l-4 border-signal bg-stone px-4 py-3 text-sm text-ink">
       <strong>Draft, awaiting expert review.</strong> This page has not yet been checked by our reviewer. Confirm details on the linked VA.gov pages before
       acting on them. Updated {formatDate(guide.updatedOn)}.
     </p>
@@ -47,9 +47,9 @@ export function GuideArticle({ guide }: { readonly guide: Guide }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(guideJsonLd(guide)) }} />
       <article>
-        <header className="border-b border-hairline">
+        <header className="star-field bg-ink text-paper">
           <Container className="pt-14 pb-12 md:pt-20">
-            <nav aria-label="Breadcrumb" className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-mute">
+            <nav aria-label="Breadcrumb" className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-paper/65">
               <Link href={guide.kind === "benefit" ? "/benefits" : "/guides"} className="link-reveal">
                 {guide.kind === "benefit" ? "Benefits" : "Guides"}
               </Link>{" "}
@@ -58,7 +58,7 @@ export function GuideArticle({ guide }: { readonly guide: Guide }) {
             <Grid className="mt-8 gap-y-8">
               <div className="col-span-4 md:col-span-8">
                 <h1 className="text-display text-[2.5rem] sm:text-6xl lg:text-[4.25rem]">{guide.title}</h1>
-                <p className="mt-6 max-w-[60ch] text-xl text-ink-soft">{guide.summary}</p>
+                <p className="mt-6 max-w-[60ch] text-xl text-paper/80">{guide.summary}</p>
               </div>
               <div className="col-span-4 md:col-span-8">
                 <ReviewStatus guide={guide} />

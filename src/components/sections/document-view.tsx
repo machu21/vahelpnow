@@ -6,11 +6,13 @@ import type { DocumentPage } from "@/types/domain";
 export function DocumentView({ document }: { readonly document: DocumentPage }) {
   return (
     <article>
-      <header className="border-b border-hairline">
+      <header className="star-field bg-ink text-paper">
         <Container className="pt-16 pb-14 md:pt-24">
-          <Eyebrow className="text-mute">Last updated {formatDate(document.updatedOn)}</Eyebrow>
+          <Eyebrow tone="ink" className="text-paper/70">
+            Last updated {formatDate(document.updatedOn)}
+          </Eyebrow>
           <h1 className="text-display mt-8 text-5xl md:text-7xl">{document.title}</h1>
-          <p className="mt-6 max-w-[56ch] text-lg text-ink-soft">{document.summary}</p>
+          <p className="mt-6 max-w-[56ch] text-lg text-paper/80">{document.summary}</p>
         </Container>
       </header>
       <Container className="py-16 md:py-24">

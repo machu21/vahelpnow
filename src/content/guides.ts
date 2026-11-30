@@ -5,7 +5,7 @@ import type { Guide, Source } from "@/types/domain";
  * All entries start as drafts: they render with a "draft" notice, are excluded from the sitemap
  * and search indexing, and are not used by the assistant until a reviewer signs them off.
  */
-const S = {
+export const SOURCES = {
   disability: { title: "VA disability compensation", url: "https://www.va.gov/disability/" },
   howToFile: { title: "How to file a VA disability claim", url: "https://www.va.gov/disability/how-to-file-claim/" },
   intentToFile: { title: "Your intent to file a VA claim", url: "https://www.va.gov/resources/your-intent-to-file-a-va-claim/" },
@@ -19,6 +19,7 @@ const S = {
   giBill: { title: "About GI Bill benefits", url: "https://www.va.gov/education/about-gi-bill-benefits/" },
   homeLoans: { title: "VA-backed Veterans home loans", url: "https://www.va.gov/housing-assistance/home-loans/" },
 } as const satisfies Record<string, Source>;
+const S = SOURCES;
 
 const DRAFT = { status: "draft", reviewerSlug: null, reviewedOn: null, updatedOn: "2026-11-26" } as const;
 

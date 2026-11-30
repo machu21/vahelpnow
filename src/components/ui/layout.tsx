@@ -19,14 +19,16 @@ export function Grid({ children, className = "" }: { readonly children: ReactNod
 }
 
 type SectionProps = {
-  readonly tone?: "paper" | "stone" | "ink";
+  readonly tone?: "paper" | "stone" | "ink" | "signal";
   readonly children: ReactNode;
 } & Omit<ComponentPropsWithoutRef<"section">, "children">;
 
+/** `signal` is the Old Glory red band: white text only, never gold or red-on-red. */
 const TONES = {
   paper: "bg-paper text-ink",
   stone: "bg-stone text-ink",
   ink: "bg-ink text-paper",
+  signal: "bg-signal text-paper",
 } as const;
 
 export function Section({ tone = "paper", children, className = "", ...rest }: SectionProps) {
@@ -68,7 +70,7 @@ export function SectionHeading({
     <Grid className="mb-14 md:mb-20">
       <div className="col-span-4 md:col-span-7">
         <Eyebrow tone={tone} className={tone === "ink" ? "text-paper/70" : "text-mute"}>{eyebrow}</Eyebrow>
-        <h2 id={id} className="text-display mt-6 text-[2.25rem] sm:text-5xl lg:text-[3.5rem]">
+        <h2 id={id} className={`text-display mt-6 text-[2.25rem] sm:text-5xl lg:text-[3.5rem] ${tone === "ink" ? "text-paper" : ""}`}>
           {title}
         </h2>
       </div>

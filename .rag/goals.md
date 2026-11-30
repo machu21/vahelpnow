@@ -21,6 +21,7 @@ Status: `[ ]` open · `[~]` in progress · `[x]` done and passed the Test Engine
 - [x] Unit + E2E (desktop and phone), axe, CLS and phone-overflow checks
 - [x] Accredited representative directory: VA lists synced before each build, state pages, client finder, no ads (2026-11-28)
 - [x] American visual identity: navy/red/white/gold, flag stripes, star logo, Libre Franklin display (2026-11-28)
+- [x] Bolder patriotic surfaces, AI photography, informational homepage (ADR-013, 2026-12-01)
 
 ## Owner actions (blocking launch)
 - [ ] Name the reviewer (veteran or VA-accredited rep) and add them to `src/content/reviewers.ts`
@@ -31,7 +32,7 @@ Status: `[ ]` open · `[~]` in progress · `[x]` done and passed the Test Engine
 - [ ] Directory: create a Vercel deploy hook, set `VERCEL_DEPLOY_HOOK_URL` and `CRON_SECRET`; confirm VA's download works from Vercel's build servers
 - [ ] Counsel: confirm republishing VA's accreditation lists (names, cities, phones) and the removal process
 - [ ] Replace the 2026 rate table when VA publishes the December 1, 2026 rates
-- [ ] Generate images (`npm run images:prompts`) and set `src` on each slot
+- [x] Generate images: 7 slots generated with `npm run images:generate`, reviewed by eye, disclosed in the editorial policy (2026-12-01)
 
 ## Content backlog (from the campaign calendar)
 - [ ] Hubs: pension, DIC/survivors, VR&E

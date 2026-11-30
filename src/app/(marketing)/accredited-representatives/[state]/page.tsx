@@ -46,7 +46,7 @@ export default async function StateDirectoryPage({ params }: PageProps<"/accredi
             : `VA's lists show no accredited representatives with an address in ${state.name}. Representatives elsewhere can still help you.`
         }
       >
-        <p className="mt-4 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-mute">Copied from VA {formatSyncDate(meta.syncedAt)}</p>
+        <p className="mt-4 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-paper/60">Copied from VA {formatSyncDate(meta.syncedAt)}</p>
       </PageIntro>
 
       <Section className="!pt-14" aria-labelledby="finder-title">
