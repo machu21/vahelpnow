@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { RATES_2026 } from "@/content/rates/2026";
 import { DEPENDENT_RATINGS, DEPENDENT_STATUSES } from "@/content/rates/types";
-import { combineRatings, estimateMonthlyPayment, formatUsd, type Household } from "@/services/va-math";
+import { combineRatings, estimateMonthlyPayment, formatUsd, veteranAloneRates, type Household } from "@/services/va-math";
 
 const alone: Household = { spouse: false, spouseAidAndAttendance: false, parents: 0, childrenUnder18: 0, childrenInSchool: 0 };
 
@@ -112,5 +112,20 @@ describe("formatUsd", () => {
   it("formats with and without cents", () => {
     expect(formatUsd(1961.45)).toBe("$1,961.45");
     expect(formatUsd(3938.58, { cents: false })).toBe("$3,939");
+  });
+});
+
+describe("veteranAloneRates", () => {
+  it("lists VA's no-dependent amounts from 10% to 100%", () => {
+    const rows = veteranAloneRates(RATES_2026);
+    expect(rows.map((row) => row.rating)).toEqual([10, 20, 30, 40, 50, 60, 70, 80, 90, 100]);
+    expect(rows[0]).toEqual({ rating: 10, monthly: 180.42 });
+    expect(rows.at(-1)).toEqual({ rating: 100, monthly: 3938.58 });
+  });
+
+  it("matches the calculator's estimate for a veteran alone", () => {
+    for (const row of veteranAloneRates(RATES_2026)) {
+      expect(estimateMonthlyPayment(row.rating, alone, RATES_2026).monthly).toBe(row.monthly);
+    }
   });
 });

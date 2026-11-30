@@ -13,7 +13,8 @@ interface EditorialImageProps {
 
 /**
  * Fixed-aspect image frame. The box reserves its height from the slot's dimensions, so swapping
- * the fallback for a real image never shifts layout.
+ * the fallback for a real image never shifts layout. Slot photos are AI-generated; the editorial
+ * policy discloses this site-wide.
  */
 export function EditorialImage({ slot, fallback, sizes, priority = false, className = "" }: EditorialImageProps) {
   const image = IMAGES[slot];

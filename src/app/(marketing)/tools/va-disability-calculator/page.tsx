@@ -27,7 +27,7 @@ export default function CalculatorPage() {
         title="Your combined rating and monthly payment."
         lede="Enter each rating from your decision letter. We combine them the way VA explains it, then apply VA's published payment table for your household."
       />
-      <Section className="!pt-0">
+      <Section className="!pt-14">
         <Container>
           <DisabilityCalculator rates={CURRENT_RATES} />
           {/* Ad sits well below the calculator controls, never beside them. */}

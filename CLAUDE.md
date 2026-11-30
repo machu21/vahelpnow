@@ -32,6 +32,7 @@ No change in `src/` is done until the Senior Developer review checklist and the 
 - `npm run test:e2e`: Playwright; builds with `NEXT_PUBLIC_ADS_PREVIEW=true` (run `npx playwright install chromium` once)
 - `npm run rag -- "query"`: search project memory
 - `npm run images:prompts`: print image-generation prompts
+- `npm run images:generate -- [slots]`: generate slot photos with Gemini (paid; review each, then list it in `REVIEWED_FILES`)
 - `npm run accreditation:sync`: download VA's accreditation lists into `.data/` (runs automatically before `build` when older than 12 h)
 
 ## Layout
@@ -62,6 +63,7 @@ src/
 - **Ads:** placements only through `lib/ads/config.ts`; never on trust/legal/help/directory pages or inside the calculator; reserved heights (CLS < 0.1); ≤ 3 per page.
 - No `any`. Parse every external input with Zod.
 - `'use client'` only in `src/components/interactive/` and `src/components/ads/`.
-- Palette: navy `ink`, Old Glory red `signal`, white, gold `star` (navy backgrounds only). White text on red; never red text on navy. Patriotic motifs are limited to `flag-stripes`, `Star` and the logo. Never use the VA seal, federal insignia or a USWDS/VA.gov look-alike.
+- Palette: navy `ink`, Old Glory red `signal`, white, gold `star` (navy backgrounds only). White text on red; never red text on navy. Patriotic motifs are limited to `flag-stripes`, `Star` (including the `star-field` texture, navy only) and the logo. Never use the VA seal, federal insignia or a USWDS/VA.gov look-alike.
 - Accent gradient only on CTAs, active states, focus, progress, logo. Radius ≤ 2px. No shadows, glass, blobs, mesh gradients.
+- Photos come only from `src/content/images.ts` slots, are AI-generated people (never real veterans' photos), and stay disclosed in the editorial policy (no per-photo caption, owner decision 2026-12-01).
 - Banned copy (generic AI phrases and "official site", "VA-approved", "guaranteed", etc.) is enforced by `tests/unit/copy-lint.test.ts`.

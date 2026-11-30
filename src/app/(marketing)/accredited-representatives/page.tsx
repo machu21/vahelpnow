@@ -28,7 +28,7 @@ export default function AccreditedRepresentativesPage() {
         title="Find an accredited VA representative."
         lede={`${number(meta.counts.vso)} VSO representatives, ${number(meta.counts.attorney)} attorneys and ${number(meta.counts.agent)} claims agents are on VA's accreditation lists. Pick your state to search them.`}
       >
-        <p className="mt-4 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-mute">Copied from VA {formatSyncDate(meta.syncedAt)}</p>
+        <p className="mt-4 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-paper/60">Copied from VA {formatSyncDate(meta.syncedAt)}</p>
       </PageIntro>
 
       <Section className="!pt-14">

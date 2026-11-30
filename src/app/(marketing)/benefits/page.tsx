@@ -1,5 +1,5 @@
 import { AdSlot } from "@/components/ads/ad-slot";
-import { GuideList } from "@/components/sections/guide-list";
+import { BenefitCards } from "@/components/sections/benefit-cards";
 import { PageIntro } from "@/components/sections/page-intro";
 import { Container, Section } from "@/components/ui/layout";
 import { GUIDES } from "@/content/guides";
@@ -21,8 +21,8 @@ export default function BenefitsPage() {
       />
       <Section className="!pt-14">
         <Container>
-          <GuideList guides={GUIDES.filter((guide) => guide.kind === "benefit")} />
-          <AdSlot placement="below-content" pageType="index" />
+          <BenefitCards guides={GUIDES.filter((guide) => guide.kind === "benefit")} />
+          <AdSlot placement="below-content" pageType="index" className="mt-16" />
         </Container>
       </Section>
     </>

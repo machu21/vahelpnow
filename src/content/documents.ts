@@ -41,7 +41,7 @@ export const DOCUMENTS = {
     slug: "editorial-policy",
     title: "Editorial policy",
     summary: "How we research, review and correct what we publish.",
-    updatedOn: "2026-11-26",
+    updatedOn: "2026-12-01",
     sections: [
       {
         heading: "Sources",
@@ -64,6 +64,12 @@ export const DOCUMENTS = {
       {
         heading: "Corrections",
         paragraphs: [`If you spot an error, email ${SITE.email} with the page and what is wrong. We aim to fix confirmed errors within 5 business days and note the change on the page.`],
+      },
+      {
+        heading: "Images",
+        paragraphs: [
+          "The photographs on this site are generated with AI to illustrate everyday situations. The people in them are not real veterans, VA staff or representatives. We don't use real people's photos, military insignia or VA logos.",
+        ],
       },
       {
         heading: "Not advice",

@@ -9,7 +9,7 @@ import { CRISIS_LINE, SITE, VA_CONTACT } from "@/content/site";
 function FooterColumn({ title, links }: { readonly title: string; readonly links: readonly { href: string; label: string }[] }) {
   return (
     <nav aria-label={title} className="col-span-2 md:col-span-2">
-      <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-paper/50">{title}</p>
+      <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-star">{title}</p>
       <ul className="mt-5 space-y-3 text-[0.95rem]">
         {links.map((link) => (
           <li key={link.href}>

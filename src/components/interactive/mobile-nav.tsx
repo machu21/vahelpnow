@@ -30,15 +30,15 @@ export function MobileNav() {
       >
         {open ? "Close" : "Menu"}
         <span aria-hidden="true" className="relative block h-3 w-5">
-          <span className={`absolute left-0 h-[1.5px] w-5 bg-ink transition-transform ${open ? "top-1.5 rotate-45" : "top-0"}`} />
-          <span className={`absolute left-0 h-[1.5px] w-5 bg-ink transition-transform ${open ? "top-1.5 -rotate-45" : "top-2.5"}`} />
+          <span className={`absolute left-0 h-[1.5px] w-5 bg-current transition-transform ${open ? "top-1.5 rotate-45" : "top-0"}`} />
+          <span className={`absolute left-0 h-[1.5px] w-5 bg-current transition-transform ${open ? "top-1.5 -rotate-45" : "top-2.5"}`} />
         </span>
       </button>
       <nav
         id={panelId}
         aria-label="Mobile"
         hidden={!open}
-        className="absolute inset-x-0 top-full z-40 h-[100dvh] overflow-y-auto border-t border-hairline bg-paper px-5 pb-10 sm:px-8"
+        className="absolute inset-x-0 top-full z-40 h-[100dvh] overflow-y-auto bg-paper px-5 pb-10 text-ink sm:px-8"
       >
         <ul>
           {PRIMARY_NAV.map((item) => (

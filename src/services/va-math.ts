@@ -1,4 +1,4 @@
-import type { DependentRating, DependentStatus, Rating, RateTable } from "@/content/rates/types";
+import { DEPENDENT_RATINGS, type DependentRating, type DependentStatus, type Rating, type RateTable } from "@/content/rates/types";
 
 /**
  * Combined disability rating, as VA explains it on
@@ -96,6 +96,15 @@ export function estimateMonthlyPayment(rating: Rating, household: Household, tab
   if (household.spouse && household.spouseAidAndAttendance) lines.push({ label: "Spouse receiving Aid and Attendance", amount: added.spouseAidAndAttendance });
 
   return { monthly: cents(lines.reduce((total, line) => total + line.amount, 0)), lines, notes };
+}
+
+/** VA's monthly amount for a veteran with no dependents at each rating from 10% to 100%, as published. */
+export function veteranAloneRates(table: RateTable): readonly { readonly rating: Exclude<Rating, 0>; readonly monthly: number }[] {
+  return [
+    { rating: 10, monthly: table.lowRatings[10] },
+    { rating: 20, monthly: table.lowRatings[20] },
+    ...DEPENDENT_RATINGS.map((rating) => ({ rating, monthly: table.byStatus[rating].alone })),
+  ];
 }
 
 export function formatUsd(value: number, { cents: showCents = true }: { cents?: boolean } = {}): string {
