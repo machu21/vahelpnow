@@ -1,19 +1,23 @@
 import { AdSlot } from "@/components/ads/ad-slot";
 import { PageIntro } from "@/components/sections/page-intro";
 import { ButtonLink } from "@/components/ui/button";
+import { JsonLdScript } from "@/components/ui/json-ld";
 import { Container, Section } from "@/components/ui/layout";
-import { CURRENT_RATES } from "@/content/rates/2026";
-import { DEPENDENT_RATINGS, DEPENDENT_STATUSES, STATUS_LABELS } from "@/content/rates/types";
+import { CURRENT_RATES } from "@/content/rates/current";
+import { DEPENDENT_RATINGS, DEPENDENT_STATUSES, STATUS_LABELS, type DependentRating, type DependentStatus } from "@/content/rates/types";
 import { formatDate, pageMetadata } from "@/services/content";
-import { formatUsd } from "@/services/va-math";
+import { webPageJsonLd } from "@/services/structured-data";
+import { cellNote, formatUsd } from "@/services/va-math";
 
 const rates = CURRENT_RATES;
 
-export const metadata = pageMetadata({
-  title: `${rates.year} VA disability compensation rates`,
-  description: `VA disability pay rates effective ${formatDate(rates.effectiveDate)}, by rating and dependents, copied from VA's published table.`,
+const PAGE = {
+  title: `${rates.year} VA disability rates: monthly pay chart`,
+  description: `Monthly VA disability pay for every rating from 10% to 100%, with spouse, child and parent amounts. Effective ${formatDate(rates.effectiveDate)}, from VA's published table.`,
   path: "/rates/disability-compensation",
-});
+} as const;
+
+export const metadata = pageMetadata({ ...PAGE, ownShareCard: true });
 
 const GROUPS = [
   { label: "30% to 60%", ratings: DEPENDENT_RATINGS.slice(0, 4) },
@@ -26,9 +30,28 @@ const ADDED_ROWS = [
   { key: "spouseAidAndAttendance", label: "Spouse receiving Aid and Attendance" },
 ] as const;
 
+/** Marks an amount VA prints that carries a caution; the note itself sits under the table. */
+function NoteMark({ rating, status }: { readonly rating: DependentRating; readonly status: DependentStatus }) {
+  if (!cellNote(rates, rating, status)) return null;
+  return (
+    <>
+      <sup aria-hidden="true">*</sup>
+      <span className="sr-only"> (see the note below the table)</span>
+    </>
+  );
+}
+
 export default function RatesPage() {
   return (
     <>
+      <JsonLdScript
+        data={webPageJsonLd({
+          ...PAGE,
+          crumbs: [{ name: `${rates.year} disability pay rates`, path: PAGE.path }],
+          dateModified: rates.retrievedOn,
+          sources: [{ title: "Current Veterans disability compensation rates", url: rates.sourceUrl }],
+        })}
+      />
       <PageIntro
         eyebrow="Rates"
         title={`${rates.year} VA disability pay rates.`}
@@ -78,7 +101,10 @@ export default function RatesPage() {
                           <th scope="row" className="py-2 pr-4 font-normal">
                             {STATUS_LABELS[status]}
                           </th>
-                          <td className="py-2 text-right font-mono">{formatUsd(rates.byStatus[rating][status])}</td>
+                          <td className="py-2 text-right font-mono">
+                            {formatUsd(rates.byStatus[rating][status])}
+                            <NoteMark rating={rating} status={status} />
+                          </td>
                         </tr>
                       ))}
                       {ADDED_ROWS.map((row) => (
@@ -115,6 +141,7 @@ export default function RatesPage() {
                       {group.ratings.map((rating) => (
                         <td key={rating} className="py-3 text-right font-mono">
                           {formatUsd(rates.byStatus[rating][status])}
+                          <NoteMark rating={rating} status={status} />
                         </td>
                       ))}
                     </tr>
@@ -133,6 +160,14 @@ export default function RatesPage() {
                   ))}
                 </tbody>
               </table>
+              {rates.cellNotes
+                .filter((entry) => group.ratings.some((rating) => rating === entry.rating))
+                .map((entry) => (
+                  <p key={`${entry.rating}-${entry.status}`} className="mt-4 max-w-[70ch] text-sm text-ink-soft">
+                    <span aria-hidden="true">* </span>
+                    {entry.note}
+                  </p>
+                ))}
             </section>
           ))}
 

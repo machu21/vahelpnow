@@ -23,15 +23,23 @@ Status: `[ ]` open · `[~]` in progress · `[x]` done and passed the Test Engine
 - [x] American visual identity: navy/red/white/gold, flag stripes, star logo, Libre Franklin display (2026-11-28)
 - [x] Bolder patriotic surfaces, AI photography, informational homepage (ADR-013, 2026-12-01)
 
+## SEO (ADR-014, 2026-12-09)
+- [x] Canonical host fixed (www), full metadata and share cards on every page, linked JSON-LD graph, dated sitemap with images, thin state pages noindexed, preview builds blocked, live audit (`npm run seo:audit`). Gate 2026-12-09: typecheck, lint, 221 unit, build, 125 E2E green; audit of the local build 67 URLs / 0 problems (live site before deploy: 212 problems)
+- [ ] Owner: Search Console (www or domain property), set `NEXT_PUBLIC_GSC_VERIFICATION`, submit sitemap; Bing Webmaster Tools, set `NEXT_PUBLIC_BING_VERIFICATION`
+- [ ] Run `npm run seo:audit` against production after the next deploy
+- [ ] Per-rating rate pages (e.g. what 70% pays with each household), generated from the rate table
+- [ ] Reviewer bio page and `Person` reviewer markup once the reviewer exists (E-E-A-T)
+
 ## Owner actions (blocking launch)
 - [ ] Name the reviewer (veteran or VA-accredited rep) and add them to `src/content/reviewers.ts`
-- [ ] Reviewer signs off the 8 draft pages and the 2026 rate table (`verifiedBy`)
+- [ ] Reviewer signs off the 8 draft pages and the 2027 rate table (`verifiedBy`)
 - [ ] Brand-name decision (risk: "VA" in the name)
 - [ ] Counsel review of Privacy and Terms (drafts)
 - [ ] Create AdSense, GA4, Search Console accounts; set env vars (`.env.example`)
 - [ ] Directory: create a Vercel deploy hook, set `VERCEL_DEPLOY_HOOK_URL` and `CRON_SECRET`; confirm VA's download works from Vercel's build servers
 - [ ] Counsel: confirm republishing VA's accreditation lists (names, cities, phones) and the removal process
-- [ ] Replace the 2026 rate table when VA publishes the December 1, 2026 rates
+- [x] Replace the 2026 rate table with VA's December 1, 2026 ("2027") rates: `rates/2027.ts`, copied 2026-12-09, checked against 2026 by COLA (ADR-015)
+- [ ] Reviewer verifies the 2027 rate table and sets `verifiedBy`. Ask VA about 80% "with 1 parent" ($2,383.83 printed; the $146-per-parent pattern gives $2,323.83); re-copy if VA corrects it
 - [x] Generate images: 7 slots generated with `npm run images:generate`, reviewed by eye, disclosed in the editorial policy (2026-12-01)
 
 ## Content backlog (from the campaign calendar)

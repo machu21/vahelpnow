@@ -58,6 +58,11 @@ function statusFor(household: Household): DependentStatus {
 
 const cents = (value: number) => Math.round(value * 100) / 100;
 
+/** The caution attached to one cell of VA's table, if any. */
+export function cellNote(table: RateTable, rating: DependentRating, status: DependentStatus): string | undefined {
+  return table.cellNotes.find((entry) => entry.rating === rating && entry.status === status)?.note;
+}
+
 /** Monthly payment estimate from a published VA rate table. */
 export function estimateMonthlyPayment(rating: Rating, household: Household, table: RateTable): PaymentEstimate {
   const counts = [household.childrenUnder18, household.childrenInSchool];
@@ -81,6 +86,8 @@ export function estimateMonthlyPayment(rating: Rating, household: Household, tab
   const added = table.added[rating];
   const lines: { label: string; amount: number }[] = [{ label: `${rating}% base rate for your household`, amount: base }];
   const notes: string[] = [];
+  const caution = cellNote(table, rating, status);
+  if (caution) notes.push(caution);
 
   // The base "with 1 child" rate covers one child. Count it as a child under 18 when there is one.
   const firstIsUnder18 = household.childrenUnder18 > 0;

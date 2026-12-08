@@ -4,7 +4,7 @@ const ANSWERS: readonly { readonly match: RegExp; readonly reply: string }[] = [
   {
     match: /rate|pay|how much|70%/i,
     reply:
-      "At 70% with a spouse and no other dependents, VA pays $1,961.45 a month under the rates effective December 1, 2025. See all [2026 rates](/rates/disability-compensation) or try the [disability calculator](/tools/va-disability-calculator).",
+      "At 70% with a spouse and no other dependents, VA pays $2,032.55 a month under the rates effective December 1, 2026. See all [2027 rates](/rates/disability-compensation) or try the [disability calculator](/tools/va-disability-calculator).",
   },
   {
     match: /combine|va math|combined/i,

@@ -1,15 +1,19 @@
 import Link from "next/link";
 import { CrisisLine } from "@/components/sections/site-footer";
 import { PageIntro } from "@/components/sections/page-intro";
+import { JsonLdScript } from "@/components/ui/json-ld";
 import { Container, Grid, Section } from "@/components/ui/layout";
 import { CRISIS_LINE, SITE, VA_CONTACT } from "@/content/site";
 import { pageMetadata } from "@/services/content";
+import { webPageJsonLd } from "@/services/structured-data";
 
-export const metadata = pageMetadata({
+const PAGE = {
   title: "Free help with a VA claim",
   description: "Where to get free, accredited help with a VA claim, and how to reach VA directly. You never have to pay to file.",
   path: "/free-help",
-});
+} as const;
+
+export const metadata = pageMetadata(PAGE);
 
 const OPTIONS = [
   {
@@ -30,6 +34,7 @@ const OPTIONS = [
 export default function FreeHelpPage() {
   return (
     <>
+      <JsonLdScript data={webPageJsonLd({ ...PAGE, crumbs: [{ name: "Free help", path: PAGE.path }] })} />
       <PageIntro
         eyebrow="Free help"
         title="You never have to pay to file a VA claim."

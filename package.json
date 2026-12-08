@@ -16,7 +16,8 @@
     "rag:sync": "tsx scripts/rag-query.ts --sync",
     "images:prompts": "tsx scripts/image-prompts.ts",
     "accreditation:sync": "tsx scripts/sync-accreditation.ts",
-    "images:generate": "tsx scripts/generate-images.ts"
+    "images:generate": "tsx scripts/generate-images.ts",
+    "seo:audit": "tsx scripts/seo-audit.ts"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",

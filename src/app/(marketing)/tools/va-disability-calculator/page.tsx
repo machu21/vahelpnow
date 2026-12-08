@@ -2,15 +2,19 @@ import { AdSlot } from "@/components/ads/ad-slot";
 import { DisabilityCalculator } from "@/components/interactive/disability-calculator";
 import { PageIntro } from "@/components/sections/page-intro";
 import { TextLink } from "@/components/ui/button";
+import { JsonLdScript } from "@/components/ui/json-ld";
 import { Container, Grid, Section } from "@/components/ui/layout";
-import { CURRENT_RATES } from "@/content/rates/2026";
-import { calculatorJsonLd, pageMetadata, serializeJsonLd } from "@/services/content";
+import { CURRENT_RATES } from "@/content/rates/current";
+import { pageMetadata } from "@/services/content";
+import { CALCULATOR_PATH, calculatorJsonLd } from "@/services/structured-data";
 
-export const metadata = pageMetadata({
-  title: "VA disability calculator: combined rating and monthly payment",
+const PAGE = {
+  title: "VA disability calculator: combined rating and pay",
   description: "Combine your VA disability ratings the way VA does and estimate your monthly payment with dependents, using VA's published rates.",
-  path: "/tools/va-disability-calculator",
-});
+  path: CALCULATOR_PATH,
+} as const;
+
+export const metadata = pageMetadata({ ...PAGE, ownShareCard: true });
 
 const STEPS = [
   { title: "Rank", body: "Ratings are put in order, highest first." },
@@ -21,7 +25,7 @@ const STEPS = [
 export default function CalculatorPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(calculatorJsonLd()) }} />
+      <JsonLdScript data={calculatorJsonLd({ title: PAGE.title, description: PAGE.description, ratesRetrievedOn: CURRENT_RATES.retrievedOn })} />
       <PageIntro
         eyebrow="Disability calculator"
         title="Your combined rating and monthly payment."

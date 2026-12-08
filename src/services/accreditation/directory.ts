@@ -52,6 +52,9 @@ function countKinds(people: readonly AccreditedPerson[]): KindCounts {
   return counts;
 }
 
+/** True when VA lists anyone in the group. A state page without listings is thin content and is kept out of search. */
+export const hasListings = (counts: KindCounts) => counts.vso + counts.attorney + counts.agent > 0;
+
 export interface DirectoryMeta {
   readonly syncedAt: string;
   readonly sample: boolean;

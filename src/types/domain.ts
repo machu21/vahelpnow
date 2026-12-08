@@ -34,6 +34,8 @@ export interface Guide {
   /** Slug in src/content/reviewers.ts. Required when status is "reviewed". */
   readonly reviewerSlug: string | null;
   readonly reviewedOn: string | null;
+  /** First written (ISO date). Article `datePublished`; never changes after creation. */
+  readonly publishedOn: string;
   readonly updatedOn: string;
 }
 

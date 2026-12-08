@@ -4,15 +4,26 @@ import { BenefitCards } from "@/components/sections/benefit-cards";
 import { GuideList } from "@/components/sections/guide-list";
 import { ButtonLink, TextLink } from "@/components/ui/button";
 import { EditorialImage } from "@/components/ui/editorial-image";
+import { JsonLdScript } from "@/components/ui/json-ld";
 import { Container, Eyebrow, Grid, Section, SectionHeading, Star } from "@/components/ui/layout";
 import { GuideCover } from "@/components/visuals/guide-cover";
 import { VaMathFigure } from "@/components/visuals/va-math-figure";
 import { GUIDES, SOURCES } from "@/content/guides";
 import { CLAIM_STEPS, HOME_FAQS, KEY_NUMBERS } from "@/content/home";
-import { CURRENT_RATES } from "@/content/rates/2026";
+import { CURRENT_RATES } from "@/content/rates/current";
 import { SITE } from "@/content/site";
-import { formatDate, guidePath } from "@/services/content";
+import { formatDate, guidePath, pageMetadata } from "@/services/content";
+import { webPageJsonLd } from "@/services/structured-data";
 import { formatUsd, veteranAloneRates } from "@/services/va-math";
+
+const PAGE = {
+  title: `${SITE.name}: plain-English help with VA benefits`,
+  description:
+    "Free, independent answers about VA disability rates, claims and benefits, checked against VA.gov. Not affiliated with the U.S. Department of Veterans Affairs.",
+  path: "/",
+} as const;
+
+export const metadata = pageMetadata({ ...PAGE, absoluteTitle: true });
 
 const PROMISES = [
   { title: "Free", body: "Everything here is free to read. You never have to pay to file a VA claim." },
@@ -29,6 +40,7 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLdScript data={webPageJsonLd({ ...PAGE, crumbs: [] })} />
       <section aria-labelledby="hero-title" className="star-field bg-ink text-paper">
         <Container className="pt-12 pb-14 md:pt-16 md:pb-16">
           <Grid className="items-center gap-y-12">

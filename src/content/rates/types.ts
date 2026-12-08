@@ -34,6 +34,13 @@ export const STATUS_LABELS: Readonly<Record<DependentStatus, string>> = {
   child_2_parents: "With 1 child and 2 parents",
 };
 
+/** A cell printed on VA's page that a reader should double-check (e.g. it breaks VA's own pattern). Shown wherever the amount appears. */
+export interface RateCellNote {
+  readonly rating: DependentRating;
+  readonly status: DependentStatus;
+  readonly note: string;
+}
+
 export interface RateTable {
   /** Calendar year VA uses to name the table, e.g. "2026 rates". */
   readonly year: number;
@@ -47,4 +54,6 @@ export interface RateTable {
   readonly added: Readonly<
     Record<DependentRating, { readonly childUnder18: number; readonly childInSchool: number; readonly spouseAidAndAttendance: number }>
   >;
+  /** Amounts copied as printed that need a caution. Never "correct" a number: copy it and explain here. */
+  readonly cellNotes: readonly RateCellNote[];
 }

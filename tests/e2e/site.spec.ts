@@ -32,14 +32,14 @@ test.describe("disability calculator", () => {
     await expect(page.getByTestId("combined-rating")).toHaveText("70%");
     await expect(page.getByText("50% + 30% combine to 65, which rounds to 70%.")).toBeVisible();
     await page.getByLabel("Married, with a dependent spouse").check();
-    await expect(page.getByTestId("monthly-payment")).toHaveText("$1,961.45");
+    await expect(page.getByTestId("monthly-payment")).toHaveText("$2,032.55");
   });
 
   test("ignores dependents below 30%", async ({ page }) => {
     await page.goto("/tools/va-disability-calculator");
     await page.getByLabel("Condition 1", { exact: true }).selectOption("20");
     await expect(page.getByLabel("Married, with a dependent spouse")).toBeDisabled();
-    await expect(page.getByTestId("monthly-payment")).toHaveText("$356.66");
+    await expect(page.getByTestId("monthly-payment")).toHaveText("$369.50");
   });
 });
 

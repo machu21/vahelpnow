@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { RATES_2026 } from "@/content/rates/2026";
+import { RATES_2027 } from "@/content/rates/2027";
+import { CURRENT_RATES } from "@/content/rates/current";
 import { DEPENDENT_RATINGS, DEPENDENT_STATUSES } from "@/content/rates/types";
-import { combineRatings, estimateMonthlyPayment, formatUsd, veteranAloneRates, type Household } from "@/services/va-math";
+import { cellNote, combineRatings, estimateMonthlyPayment, formatUsd, veteranAloneRates, type Household } from "@/services/va-math";
 
 const alone: Household = { spouse: false, spouseAidAndAttendance: false, parents: 0, childrenUnder18: 0, childrenInSchool: 0 };
 
@@ -83,28 +85,70 @@ describe("estimateMonthlyPayment (2026 rates)", () => {
   });
 });
 
-describe("rate table integrity", () => {
+describe.each([
+  ["2026", RATES_2026, "2025-12-01"],
+  ["2027", RATES_2027, "2026-12-01"],
+] as const)("rate table integrity: %s rates", (_year, table, effectiveDate) => {
   it("is dated and sourced from VA.gov", () => {
-    expect(RATES_2026.effectiveDate).toBe("2025-12-01");
-    expect(RATES_2026.sourceUrl).toMatch(/^https:\/\/www\.va\.gov\//);
+    expect(table.effectiveDate).toBe(effectiveDate);
+    expect(table.sourceUrl).toMatch(/^https:\/\/www\.va\.gov\//);
   });
 
   it("pays more at every higher rating, for every household row", () => {
     for (const status of DEPENDENT_STATUSES) {
-      const amounts = DEPENDENT_RATINGS.map((rating) => RATES_2026.byStatus[rating][status]);
+      const amounts = DEPENDENT_RATINGS.map((rating) => table.byStatus[rating][status]);
       expect([...amounts].sort((a, b) => a - b)).toEqual(amounts);
     }
-    expect(RATES_2026.lowRatings[10]).toBeLessThan(RATES_2026.lowRatings[20]);
-    expect(RATES_2026.lowRatings[20]).toBeLessThan(RATES_2026.byStatus[30].alone);
+    expect(table.lowRatings[10]).toBeLessThan(table.lowRatings[20]);
+    expect(table.lowRatings[20]).toBeLessThan(table.byStatus[30].alone);
   });
 
   it("pays more with each added dependent within a rating", () => {
     for (const rating of DEPENDENT_RATINGS) {
-      const row = RATES_2026.byStatus[rating];
+      const row = table.byStatus[rating];
       expect(row.spouse).toBeGreaterThan(row.alone);
       expect(row.spouse_2_parents).toBeGreaterThan(row.spouse_1_parent);
       expect(row.child_spouse).toBeGreaterThan(row.child);
     }
+  });
+});
+
+describe("2027 rates against 2026 (transcription check)", () => {
+  // VA raises every amount by the same cost-of-living percentage. Derive it from the 100% veteran-alone row and
+  // check every other amount: a mistyped digit shows up as an outlier. Whole-dollar increments add rounding, so
+  // the tolerance is $3. Any outlier must be a cell VA itself prints that way, carrying a note.
+  const factor = RATES_2027.byStatus[100].alone / RATES_2026.byStatus[100].alone;
+  const near = (next: number, last: number) => Math.abs(next - last * factor) <= 3;
+
+  it("is the current table", () => {
+    expect(CURRENT_RATES).toBe(RATES_2027);
+  });
+
+  it("raises every amount by the same percentage, apart from noted cells", () => {
+    expect(near(RATES_2027.lowRatings[10], RATES_2026.lowRatings[10])).toBe(true);
+    expect(near(RATES_2027.lowRatings[20], RATES_2026.lowRatings[20])).toBe(true);
+    for (const rating of DEPENDENT_RATINGS) {
+      for (const status of DEPENDENT_STATUSES) {
+        const fits = near(RATES_2027.byStatus[rating][status], RATES_2026.byStatus[rating][status]);
+        // A noted cell that now fits means VA fixed its table: re-copy it and drop the note.
+        expect(fits, `${rating}% ${status}`).toBe(cellNote(RATES_2027, rating, status) === undefined);
+      }
+      for (const key of ["childUnder18", "childInSchool", "spouseAidAndAttendance"] as const) {
+        expect(near(RATES_2027.added[rating][key], RATES_2026.added[rating][key]), `${rating}% ${key}`).toBe(true);
+      }
+    }
+  });
+
+  it("shows the caution with any estimate that uses a noted cell", () => {
+    expect(RATES_2027.cellNotes.length).toBeGreaterThan(0);
+    for (const entry of RATES_2027.cellNotes) {
+      const parents = entry.status.endsWith("2_parents") ? 2 : entry.status.endsWith("1_parent") ? 1 : 0;
+      const household: Household = { ...alone, spouse: entry.status.includes("spouse"), parents, childrenUnder18: entry.status.startsWith("child") ? 1 : 0 };
+      const estimate = estimateMonthlyPayment(entry.rating, household, RATES_2027);
+      expect(estimate.monthly).toBe(RATES_2027.byStatus[entry.rating][entry.status]);
+      expect(estimate.notes).toContain(entry.note);
+    }
+    expect(estimateMonthlyPayment(80, alone, RATES_2027).notes).toEqual([]);
   });
 });
 

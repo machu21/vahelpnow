@@ -21,7 +21,7 @@ export const SOURCES = {
 } as const satisfies Record<string, Source>;
 const S = SOURCES;
 
-const DRAFT = { status: "draft", reviewerSlug: null, reviewedOn: null, updatedOn: "2026-11-26" } as const;
+const DRAFT = { status: "draft", reviewerSlug: null, reviewedOn: null, publishedOn: "2026-11-26", updatedOn: "2026-11-26" } as const;
 
 export const GUIDES: readonly Guide[] = [
   {
@@ -36,7 +36,7 @@ export const GUIDES: readonly Guide[] = [
         heading: "What it is",
         paragraphs: [
           "Disability compensation is a monthly payment VA makes to veterans for conditions VA connects to their military service. VA gives each service-connected condition a rating, and the ratings are combined into one overall rating that sets the payment.",
-          "Payment amounts change each year. The rates VA publishes today took effect on December 1, 2025, and are listed on our rates page with a link to the VA table they come from.",
+          "Payment amounts change each year. The rates VA publishes today took effect on December 1, 2026, and are listed on our rates page with a link to the VA table they come from.",
         ],
       },
       {

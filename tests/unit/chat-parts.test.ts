@@ -6,7 +6,7 @@ import { findBannedPhrases } from "@/lib/copy-lint";
 import { chatRequestSchema } from "@/lib/schemas";
 import { buildKnowledgePack, buildSystemInstruction } from "@/services/chat-knowledge";
 import { GUIDES } from "@/content/guides";
-import { RATES_2026 } from "@/content/rates/2026";
+import { CURRENT_RATES } from "@/content/rates/current";
 
 const SECRET = "x".repeat(40);
 
@@ -57,10 +57,12 @@ describe("chatRequestSchema", () => {
 describe("knowledge pack", () => {
   it("contains VA's published rates with their effective date and source", () => {
     const pack = buildKnowledgePack([]);
-    expect(pack).toContain(RATES_2026.effectiveDate);
-    expect(pack).toContain(RATES_2026.sourceUrl);
-    expect(pack).toContain("$1,961.45");
-    expect(pack).toContain("$3,938.58");
+    expect(pack).toContain(CURRENT_RATES.effectiveDate);
+    expect(pack).toContain(CURRENT_RATES.sourceUrl);
+    expect(pack).toContain("$2,032.55");
+    expect(pack).toContain("$4,080.37");
+    // Cells VA prints that break its own pattern reach the assistant with their caution.
+    for (const entry of CURRENT_RATES.cellNotes) expect(pack).toContain(entry.note);
   });
 
   it("uses reviewed guides only: drafts never reach the assistant", () => {
