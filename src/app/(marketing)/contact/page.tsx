@@ -1,14 +1,19 @@
 import Link from "next/link";
 import { PageIntro } from "@/components/sections/page-intro";
+import { JsonLdScript } from "@/components/ui/json-ld";
 import { Container, Section } from "@/components/ui/layout";
 import { SITE, VA_CONTACT } from "@/content/site";
 import { pageMetadata } from "@/services/content";
+import { webPageJsonLd } from "@/services/structured-data";
 
-export const metadata = pageMetadata({ title: "Contact", description: `Contact ${SITE.name} about corrections, feedback or advertising.`, path: "/contact" });
+const PAGE = { title: "Contact", description: `Contact ${SITE.name} about corrections, feedback or advertising.`, path: "/contact" } as const;
+
+export const metadata = pageMetadata(PAGE);
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLdScript data={webPageJsonLd({ ...PAGE, type: "ContactPage", crumbs: [{ name: "Contact", path: PAGE.path }] })} />
       <PageIntro eyebrow="Contact" title="Contact us." lede="For corrections, feedback or questions about the site. We can't answer questions about your own claim." />
       <Section className="!pt-14">
         <Container>

@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { GUIDES, publishedGuides } from "@/content/guides";
 import { IMAGES } from "@/content/images";
+import { CURRENT_RATES } from "@/content/rates/current";
 import { REVIEWERS } from "@/content/reviewers";
 import { createMemoryStore } from "@/lib/rate-limit/memory";
 import { formatMistake, parseRagFile, searchEntries } from "@/lib/rag";
-import { guideJsonLd, guidePath, isUnknownContentPath, listAllPaths, listPublicPaths, serializeJsonLd } from "@/services/content";
+import { guidePath, isUnknownContentPath, listAllPaths, listPublicPaths } from "@/services/content";
+import { guideJsonLd, serializeJsonLd } from "@/services/structured-data";
 
 describe("guide content (YMYL rules)", () => {
   it("has unique slugs per kind", () => {
@@ -27,6 +29,13 @@ describe("guide content (YMYL rules)", () => {
       expect(guide.reviewerSlug && reviewerSlugs.has(guide.reviewerSlug), guide.slug).toBe(true);
       expect(guide.reviewedOn, guide.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
+  });
+
+  it("states the effective date of the rate table the site currently uses", () => {
+    const effective = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${CURRENT_RATES.effectiveDate}T00:00:00Z`));
+    const mentions = GUIDES.flatMap((guide) => guide.sections.flatMap((section) => section.paragraphs)).flatMap((text) => [...text.matchAll(/took effect on (\w+ \d{1,2}, \d{4})/g)].map((match) => match[1]));
+    expect(mentions.length).toBeGreaterThan(0);
+    for (const date of mentions) expect(date).toBe(effective);
   });
 
   it("links related pages that exist", () => {

@@ -1,7 +1,14 @@
 /** Site identity and the safety/independence facts shown on every page. Change here, not in components. */
 export const SITE = {
   name: "VAHelpNow",
-  url: "https://vahelpnow.com",
+  /** Spelled-out name for search engines' site-name feature. */
+  alternateName: "VA Help Now",
+  /**
+   * Canonical origin, no trailing slash. Must be the host that answers 200: Vercel's primary domain is www and
+   * the bare domain 308-redirects to it (checked 2026-12-09). `npm run seo:audit` fails if this drifts.
+   */
+  url: "https://www.vahelpnow.com",
+  language: "en-US",
   email: "hello@vahelpnow.com",
   tagline: "Plain-English answers about VA benefits. Free, independent, and checked against VA.gov.",
   independence: "Independent site. Not affiliated with the U.S. Department of Veterans Affairs.",

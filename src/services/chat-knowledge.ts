@@ -1,5 +1,5 @@
 import { publishedGuides } from "@/content/guides";
-import { CURRENT_RATES } from "@/content/rates/2026";
+import { CURRENT_RATES } from "@/content/rates/current";
 import { DEPENDENT_RATINGS, DEPENDENT_STATUSES, STATUS_LABELS } from "@/content/rates/types";
 import { CRISIS_LINE, SITE, VA_CONTACT } from "@/content/site";
 import { BANNED_PHRASES } from "@/lib/copy-lint";
@@ -34,6 +34,9 @@ function rateLines(): string {
     lines.push(
       `${rating}%: ${rows}. Added: each additional child under 18 ${formatUsd(added.childUnder18)}; each additional child 18–23 in school ${formatUsd(added.childInSchool)}; spouse receiving Aid and Attendance ${formatUsd(added.spouseAidAndAttendance)}.`,
     );
+    for (const entry of rates.cellNotes.filter((item) => item.rating === rating)) {
+      lines.push(`Caution for ${rating}% ${STATUS_LABELS[entry.status].toLowerCase()}: ${entry.note} Always repeat this caution when quoting that amount.`);
+    }
   }
   return lines.join("\n");
 }

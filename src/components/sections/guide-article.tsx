@@ -3,12 +3,14 @@ import { Fragment } from "react";
 import { AdSlot } from "@/components/ads/ad-slot";
 import { TextLink } from "@/components/ui/button";
 import { EditorialImage } from "@/components/ui/editorial-image";
+import { JsonLdScript } from "@/components/ui/json-ld";
 import { Container, Eyebrow, Grid } from "@/components/ui/layout";
 import { GuideCover } from "@/components/visuals/guide-cover";
 import { getGuide } from "@/content/guides";
 import { getReviewer } from "@/content/reviewers";
 import { SITE } from "@/content/site";
-import { formatDate, guideJsonLd, guidePath, serializeJsonLd } from "@/services/content";
+import { formatDate, guidePath } from "@/services/content";
+import { guideJsonLd } from "@/services/structured-data";
 import type { Guide } from "@/types/domain";
 
 export const CATEGORY_LABELS: Readonly<Record<Guide["category"], string>> = {
@@ -45,7 +47,7 @@ export function GuideArticle({ guide }: { readonly guide: Guide }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(guideJsonLd(guide)) }} />
+      <JsonLdScript data={guideJsonLd(guide)} />
       <article>
         <header className="star-field bg-ink text-paper">
           <Container className="pt-14 pb-12 md:pt-20">

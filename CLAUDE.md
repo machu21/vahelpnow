@@ -33,6 +33,7 @@ No change in `src/` is done until the Senior Developer review checklist and the 
 - `npm run rag -- "query"`: search project memory
 - `npm run images:prompts`: print image-generation prompts
 - `npm run images:generate -- [slots]`: generate slot photos with Gemini (paid; review each, then list it in `REVIEWED_FILES`)
+- `npm run seo:audit`: crawl the live sitemap and check every page (run after each deploy; SEO playbook: `docs/seo-playbook.md`)
 - `npm run accreditation:sync`: download VA's accreditation lists into `.data/` (runs automatically before `build` when older than 12 h)
 
 ## Layout
@@ -49,9 +50,9 @@ src/
 │   ├── interactive/      client islands: calculator, chat, mobile nav, analytics
 │   ├── ads/              AdSlot, AdSense loader, privacy-choices link (client)
 │   └── visuals/          SVG fallbacks for image slots
-├── content/              guides, rates/<year>.ts, reviewers, documents, site facts, images
-├── services/             va-math, content (SEO/JSON-LD/sitemap), chat knowledge + limits
-├── lib/                  ads config, chat (handler, crisis, providers), rate limit, schemas, copy lint, rag
+├── content/              guides, rates/<year>.ts + rates/current.ts, reviewers, documents, site facts, images
+├── services/             va-math, content (paths, page metadata), structured-data (JSON-LD), indexing (sitemap, robots), chat knowledge + limits
+├── lib/                  ads config, chat (handler, crisis, providers), rate limit, schemas, copy lint, seo audit, rag
 └── types/                domain interfaces
 ```
 
@@ -66,4 +67,5 @@ src/
 - Palette: navy `ink`, Old Glory red `signal`, white, gold `star` (navy backgrounds only). White text on red; never red text on navy. Patriotic motifs are limited to `flag-stripes`, `Star` (including the `star-field` texture, navy only) and the logo. Never use the VA seal, federal insignia or a USWDS/VA.gov look-alike.
 - Accent gradient only on CTAs, active states, focus, progress, logo. Radius ≤ 2px. No shadows, glass, blobs, mesh gradients.
 - Photos come only from `src/content/images.ts` slots, are AI-generated people (never real veterans' photos), and stay disclosed in the editorial policy (no per-photo caption, owner decision 2026-12-01).
+- **SEO:** every page uses `pageMetadata()` and renders a JSON-LD graph from `services/structured-data.ts`; one `<h1>`; title ≤ 70 characters with the suffix, description 50–160. `SITE.url` must be the live primary domain (www). Never mark up ratings, reviews, authors or people that the page does not show.
 - Banned copy (generic AI phrases and "official site", "VA-approved", "guaranteed", etc.) is enforced by `tests/unit/copy-lint.test.ts`.

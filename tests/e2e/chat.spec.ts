@@ -22,8 +22,8 @@ test("answers a suggested question with a streamed, sourced reply", async ({ pag
   await dialog.getByRole("button", { name: "What is the rate for 70% with a spouse?" }).click();
 
   const log = dialog.getByRole("log", { name: "Conversation" });
-  await expect(log).toContainText("$1,961.45", { timeout: 10_000 });
-  await expect(log.getByRole("link", { name: "2026 rates" })).toHaveAttribute("href", "/rates/disability-compensation");
+  await expect(log).toContainText("$2,032.55", { timeout: 10_000 });
+  await expect(log.getByRole("link", { name: "2027 rates" })).toHaveAttribute("href", "/rates/disability-compensation");
   await expect(dialog.getByRole("link", { name: "Open the disability calculator" })).toHaveAttribute("href", "/tools/va-disability-calculator");
 });
 

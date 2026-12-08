@@ -4,10 +4,13 @@ import { RepresentativeFinder } from "@/components/interactive/representative-fi
 import { DirectoryNotes, SampleDataNotice } from "@/components/sections/directory-notes";
 import { PageIntro } from "@/components/sections/page-intro";
 import { TextLink } from "@/components/ui/button";
+import { JsonLdScript } from "@/components/ui/json-ld";
 import { Container, Grid, Section, SectionHeading } from "@/components/ui/layout";
-import { DIRECTORY_PATH, STATES, stateBySlug } from "@/content/us-states";
-import { directoryMeta, formatSyncDate, stateDirectory } from "@/services/accreditation/directory";
+import { VA_CONTACT } from "@/content/site";
+import { DIRECTORY_PATH, STATES, stateBySlug, statePath, type UsState } from "@/content/us-states";
+import { directoryMeta, formatSyncDate, hasListings, stateDirectory, type KindCounts } from "@/services/accreditation/directory";
 import { pageMetadata } from "@/services/content";
+import { webPageJsonLd } from "@/services/structured-data";
 
 export function generateStaticParams() {
   return STATES.map((state) => ({ state: state.slug }));
@@ -17,14 +20,19 @@ export async function generateMetadata({ params }: PageProps<"/accredited-repres
   const state = stateBySlug((await params).state);
   if (!state) return {};
   const { counts } = stateDirectory(state.code);
-  return pageMetadata({
-    title: `Accredited VA representatives in ${state.name}`,
-    description: `${counts.vso.toLocaleString("en-US")} free VSO representatives and ${(counts.attorney + counts.agent).toLocaleString("en-US")} accredited attorneys and claims agents in ${state.name}, from VA's accreditation lists. Search by city or ZIP code.`,
-    path: `${DIRECTORY_PATH}/${state.slug}`,
-  });
+  // A state with no listings is a thin page: keep it for visitors, out of the index.
+  return pageMetadata({ ...statePage(state, counts), index: hasListings(counts), ownShareCard: true });
 }
 
 const number = (value: number) => value.toLocaleString("en-US");
+
+function statePage(state: UsState, counts: KindCounts) {
+  return {
+    title: `Accredited VA representatives in ${state.name}`,
+    description: `${number(counts.vso)} free VSO representatives and ${number(counts.attorney + counts.agent)} accredited attorneys and claims agents in ${state.name}, from VA's accreditation lists. Search by city or ZIP code.`,
+    path: statePath(state),
+  };
+}
 
 /** One state's directory. No ads: this page exists to connect veterans with accredited help. */
 export default async function StateDirectoryPage({ params }: PageProps<"/accredited-representatives/[state]">) {
@@ -35,8 +43,22 @@ export default async function StateDirectoryPage({ params }: PageProps<"/accredi
   const { counts } = directory;
   const total = counts.vso + counts.attorney + counts.agent;
 
+  const page = statePage(state, counts);
+
   return (
     <>
+      <JsonLdScript
+        data={webPageJsonLd({
+          ...page,
+          type: "CollectionPage",
+          crumbs: [
+            { name: "Accredited representatives", path: DIRECTORY_PATH },
+            { name: state.name, path: page.path },
+          ],
+          dateModified: meta.syncedAt,
+          sources: [{ title: "VA Office of General Counsel accreditation search", url: VA_CONTACT.accreditationSearch }],
+        })}
+      />
       <PageIntro
         eyebrow={`Accredited help · ${state.code}`}
         title={`Accredited VA representatives in ${state.name}.`}

@@ -1,11 +1,14 @@
+import { JsonLdScript } from "@/components/ui/json-ld";
 import { Container, Eyebrow, Grid } from "@/components/ui/layout";
 import { formatDate } from "@/services/content";
+import { documentJsonLd } from "@/services/structured-data";
 import type { DocumentPage } from "@/types/domain";
 
 /** Trust and legal pages. Never carries ads. */
 export function DocumentView({ document }: { readonly document: DocumentPage }) {
   return (
     <article>
+      <JsonLdScript data={documentJsonLd(document)} />
       <header className="star-field bg-ink text-paper">
         <Container className="pt-16 pb-14 md:pt-24">
           <Eyebrow tone="ink" className="text-paper/70">

@@ -1,18 +1,21 @@
 import Link from "next/link";
 import { DirectoryNotes, SampleDataNotice } from "@/components/sections/directory-notes";
 import { PageIntro } from "@/components/sections/page-intro";
+import { JsonLdScript } from "@/components/ui/json-ld";
 import { Container, Section, SectionHeading } from "@/components/ui/layout";
 import { DIRECTORY_PATH, statePath } from "@/content/us-states";
 import { VA_CONTACT } from "@/content/site";
-import { directoryMeta, formatSyncDate, stateSummaries } from "@/services/accreditation/directory";
+import { directoryMeta, formatSyncDate, hasListings, stateSummaries } from "@/services/accreditation/directory";
 import { pageMetadata } from "@/services/content";
+import { collectionJsonLd } from "@/services/structured-data";
 
-export const metadata = pageMetadata({
+const PAGE = {
   title: "Find an accredited VA representative by state",
-  description:
-    "Search VA's lists of accredited Veterans Service Organization representatives, attorneys and claims agents by state. VSO representatives help with claims for free.",
+  description: "Search VA's lists of accredited VSO representatives, attorneys and claims agents by state. VSO representatives help with VA claims for free.",
   path: DIRECTORY_PATH,
-});
+} as const;
+
+export const metadata = pageMetadata(PAGE);
 
 const number = (value: number) => value.toLocaleString("en-US");
 
@@ -23,6 +26,15 @@ export default function AccreditedRepresentativesPage() {
 
   return (
     <>
+      <JsonLdScript
+        data={collectionJsonLd({
+          ...PAGE,
+          crumbs: [{ name: "Accredited representatives", path: DIRECTORY_PATH }],
+          dateModified: meta.syncedAt,
+          sources: [{ title: "VA Office of General Counsel accreditation search", url: VA_CONTACT.accreditationSearch }],
+          items: states.filter(({ counts }) => hasListings(counts)).map(({ state }) => ({ name: state.name, path: statePath(state) })),
+        })}
+      />
       <PageIntro
         eyebrow="Find accredited help"
         title="Find an accredited VA representative."

@@ -80,7 +80,7 @@ export const DOCUMENTS = {
   advertisingDisclosure: {
     slug: "advertising-disclosure",
     title: "Advertising disclosure",
-    summary: "How ads work on this site.",
+    summary: "How ads pay for this site, which ads we block, and why nobody can pay to appear in our guides.",
     updatedOn: "2026-11-26",
     sections: [
       {

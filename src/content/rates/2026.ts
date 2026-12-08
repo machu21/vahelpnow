@@ -3,7 +3,8 @@ import type { RateTable } from "./types";
 /**
  * VA disability compensation rates, effective December 1, 2025 ("2026 rates").
  * Copied verbatim from the source page on 2026-11-26. Do not edit numbers by hand:
- * re-copy from VA.gov and have the reviewer set `verifiedBy`.
+ * re-copy from VA.gov and have the reviewer set `verifiedBy`. Superseded by 2027.ts (effective December 1, 2026);
+ * kept for history and as the baseline the 2027 table is checked against.
  */
 export const RATES_2026: RateTable = {
   year: 2026,
@@ -32,7 +33,5 @@ export const RATES_2026: RateTable = {
     90: { childUnder18: 98, childInSchool: 317, spouseAidAndAttendance: 181 },
     100: { childUnder18: 109.11, childInSchool: 352.45, spouseAidAndAttendance: 201.41 },
   },
+  cellNotes: [],
 };
-
-/** The table the calculator and rates page use by default. */
-export const CURRENT_RATES = RATES_2026;
