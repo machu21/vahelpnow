@@ -6,7 +6,7 @@ How ads are set up, what must be true before applying to AdSense, and how to mov
 - [ ] At least ~15 pages with `status: "reviewed"` (named reviewer + date), each with sources.
 - [ ] Trust pages live: About, Editorial policy, Advertising disclosure, Privacy, Terms, Contact.
 - [ ] Privacy and Terms reviewed by counsel (they are drafts).
-- [ ] Domain live on HTTPS, Search Console verified (`NEXT_PUBLIC_GSC_VERIFICATION`), sitemap submitted.
+- [ ] Domain live on HTTPS, Search Console verified (done 2026-12-10: Domain property, DNS TXT record at Namecheap), sitemap submitted.
 - [ ] Decide on the brand name (see risk below) before the domain is submitted.
 
 ## 2. Turning ads on

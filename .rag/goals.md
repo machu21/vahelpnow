@@ -25,8 +25,9 @@ Status: `[ ]` open · `[~]` in progress · `[x]` done and passed the Test Engine
 
 ## SEO (ADR-014, 2026-12-09)
 - [x] Canonical host fixed (www), full metadata and share cards on every page, linked JSON-LD graph, dated sitemap with images, thin state pages noindexed, preview builds blocked, live audit (`npm run seo:audit`). Gate 2026-12-09: typecheck, lint, 221 unit, build, 125 E2E green; audit of the local build 67 URLs / 0 problems (live site before deploy: 212 problems)
-- [ ] Owner: Search Console (www or domain property), set `NEXT_PUBLIC_GSC_VERIFICATION`, submit sitemap; Bing Webmaster Tools, set `NEXT_PUBLIC_BING_VERIFICATION`
-- [ ] Run `npm run seo:audit` against production after the next deploy
+- [x] Search Console verified 2026-12-10: Domain property `vahelpnow.com` via a `google-site-verification` TXT record at Namecheap (DNS host). `NEXT_PUBLIC_GSC_VERIFICATION` stays blank. Keep the TXT record
+- [ ] Owner: submit `https://www.vahelpnow.com/sitemap.xml` in Search Console; Bing Webmaster Tools (import from Search Console)
+- [x] Run `npm run seo:audit` against production after the next deploy (2026-12-09: 67 URLs, 0 problems)
 - [ ] Per-rating rate pages (e.g. what 70% pays with each household), generated from the rate table
 - [ ] Reviewer bio page and `Person` reviewer markup once the reviewer exists (E-E-A-T)
 
@@ -35,7 +36,8 @@ Status: `[ ]` open · `[~]` in progress · `[x]` done and passed the Test Engine
 - [ ] Reviewer signs off the 8 draft pages and the 2027 rate table (`verifiedBy`)
 - [ ] Brand-name decision (risk: "VA" in the name)
 - [ ] Counsel review of Privacy and Terms (drafts)
-- [ ] Create AdSense, GA4, Search Console accounts; set env vars (`.env.example`)
+- [x] GA4 live 2026-12-10: measurement ID `G-YTQZQB0MV5` (Google tag `GTM-TN5PCFJT`, enhanced measurement on) in Vercel `NEXT_PUBLIC_GA_ID` (Production only). Checked on www: gtag loads, `page_view` sent for the first load and for client-side navigation
+- [ ] Create AdSense account; set the AdSense vars (`.env.example`). Search Console: done 2026-12-10
 - [ ] Directory: create a Vercel deploy hook, set `VERCEL_DEPLOY_HOOK_URL` and `CRON_SECRET`; confirm VA's download works from Vercel's build servers
 - [ ] Counsel: confirm republishing VA's accreditation lists (names, cities, phones) and the removal process
 - [x] Replace the 2026 rate table with VA's December 1, 2026 ("2027") rates: `rates/2027.ts`, copied 2026-12-09, checked against 2026 by COLA (ADR-015)
