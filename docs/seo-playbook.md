@@ -19,6 +19,7 @@
 | Titles, descriptions, canonical, OG, X card | `pageMetadata()` in `src/services/content.ts` | Every page. Title ≤ 70 chars with the `\| VAHelpNow` suffix; description 50–160 |
 | Structured data | `src/services/structured-data.ts` | Organization + WebSite site-wide; WebPage + BreadcrumbList on every page; Article/FAQPage on guides; WebApplication on the calculator. Never add ratings, reviews or authors we don't have |
 | Share cards | `src/components/visuals/share-card.tsx` + `opengraph-image.tsx` per section | New sections with their own audience get a card |
+| Favicon and logo | `src/app/icon.svg`, `favicon.ico`, `icon1.png` (192px); `/logo.png` in the Organization markup | Google shows the favicon in results and the logo for the brand. Keep `/favicon.ico` and a raster icon at a multiple of 48px; regenerate both if `icon.svg` changes (ADR-016) |
 | Sitemap, robots | `src/services/indexing.ts` | Only reviewed, non-thin pages. `lastmod` from content dates, never build time |
 | Thin pages | State pages with no listings, drafts | `noindex, follow`, out of the sitemap |
 | Checks | `tests/e2e/seo.spec.ts`, `npm run seo:audit` | E2E on every build; audit against production after every deploy |

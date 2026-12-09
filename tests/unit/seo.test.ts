@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GUIDES } from "@/content/guides";
 import { SITE } from "@/content/site";
-import { auditIndexablePage, jsonLdTypes, parseSitemapUrls, readPageFacts, SEO_LIMITS } from "@/lib/seo-audit";
+import { auditIndexablePage, auditSearchIcons, jsonLdTypes, organizationLogoUrl, parseSitemapUrls, readIconLinks, readPageFacts, SEO_LIMITS } from "@/lib/seo-audit";
 import { guideMetadata, guidePath, isUnknownContentPath, pageMetadata } from "@/services/content";
 import { absoluteUrl, calculatorJsonLd, collectionJsonLd, guideJsonLd, siteJsonLd, webPageJsonLd } from "@/services/structured-data";
 
@@ -227,5 +227,34 @@ describe("seo audit rules", () => {
   it("reads page URLs from a sitemap and ignores image locations", () => {
     const xml = `<urlset><url><loc>${SITE.url}</loc><image:image><image:loc>${SITE.url}/images/a.webp</image:loc></image:image></url><url><loc>${SITE.url}/a?x=1&amp;y=2</loc></url></urlset>`;
     expect(parseSitemapUrls(xml)).toEqual([SITE.url, `${SITE.url}/a?x=1&y=2`]);
+  });
+});
+
+describe("search favicon and logo rules", () => {
+  const head = [
+    '<link rel="icon" href="/favicon.ico?favicon.0b3bf435.ico" sizes="48x48" type="image/x-icon"/>',
+    '<link rel="icon" href="/icon.svg?icon.1zo7.svg" sizes="any" type="image/svg+xml"/>',
+    '<link rel="icon" href="/icon1.png?icon1.9f2a.png" sizes="192x192" type="image/png"/>',
+    '<link rel="apple-touch-icon" href="/apple-icon?46ed" type="image/png" sizes="180x180"/>',
+    '<link rel="stylesheet" href="/a.css"/>',
+  ].join("");
+
+  it("reads icon links and passes a home page with favicon.ico and a 48px-multiple raster icon", () => {
+    const icons = readIconLinks(head);
+    expect(icons.map((icon) => icon.rel)).toEqual(["icon", "icon", "icon", "apple-touch-icon"]);
+    expect(icons[2]).toEqual({ rel: "icon", href: "/icon1.png?icon1.9f2a.png", type: "image/png", sizes: "192x192" });
+    expect(auditSearchIcons(icons)).toEqual([]);
+  });
+
+  it("flags a page with only an SVG icon: no favicon.ico and no raster size Google recommends", () => {
+    const svgOnly = readIconLinks('<link rel="icon" href="/icon.svg" sizes="any" type="image/svg+xml"/><link rel="apple-touch-icon" href="/apple-icon" sizes="180x180"/>');
+    expect(auditSearchIcons(svgOnly).map((issue) => issue.message)).toEqual(["home page does not link /favicon.ico", "no square raster icon at a multiple of 48px (48, 96, 144, 192…)"]);
+    expect(auditSearchIcons([]).map((issue) => issue.message)).toContain('home page has no <link rel="icon">');
+  });
+
+  it("finds the Organization logo inside the site graph", () => {
+    expect(organizationLogoUrl([siteJsonLd()])).toBe(`${SITE.url}/logo.png`);
+    expect(organizationLogoUrl([{ "@context": "https://schema.org", "@type": "Organization", logo: "https://example.com/l.png" }])).toBe("https://example.com/l.png");
+    expect(organizationLogoUrl([{ "@type": "WebSite" }])).toBeNull();
   });
 });

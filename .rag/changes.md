@@ -4,6 +4,12 @@ Newest first. Each entry: date, agent, decision, why, consequences.
 
 ---
 
+## ADR-016 · 2026-12-10 · Senior Developer (lead), Test Engineer · Favicons Google can show in Search
+**Found live:** the home page linked only `icon.svg` (plus the 180px apple-touch icon), and `/favicon.ico` answered a 404 HTML page. Google's favicon service had no icon for the site yet (it hadn't crawled), and Search Console showed the default globe.
+**Decision:** `src/app/favicon.ico` (16/32/48 px, PNG-encoded entries) and `src/app/icon1.png` (192 px, a multiple of 48 as Google recommends) are rasterised from `src/app/icon.svg`, which stays the browser-tab icon. Next.js links all of them from the root layout. The Organization logo (`/logo.png`, 512 px, navy square that reads on white) was already correct. If `icon.svg` changes, regenerate both files from it with sharp.
+**Checks:** `readIconLinks`, `auditSearchIcons` and `organizationLogoUrl` in `src/lib/seo-audit.ts`: a `rel="icon"`, `/favicon.ico` linked, a square raster icon at a multiple of 48 px, and every icon file plus the logo answering 200 with an image type. Run by `tests/e2e/seo.spec.ts` and by `npm run seo:audit` against production (the audit flagged all three gaps on the live site before this deploy).
+**Consequences:** Google shows a site's favicon in results only after it crawls the home page, and the brand logo comes from the Organization markup; neither can be forced. Search Console's property icon follows Google's favicon cache.
+
 ## ADR-015 · 2026-12-09 · Marketing Specialist (lead), Senior Developer · 2027 rate table (effective December 1, 2026), current-table module, cell notes
 **Decision:** `src/content/rates/2027.ts` holds VA's table effective December 1, 2026 (VA.gov calls these the "2027" rates; page last updated December 2, 2026), copied verbatim on 2026-12-09. `src/content/rates/current.ts` now owns `CURRENT_RATES` (was exported from `2026.ts`), so next December's switch is one line; every consumer imports from it. `2026.ts` stays as history and as the baseline for the transcription check.
 **Verification:** `tests/unit/va-math.test.ts` derives VA's cost-of-living factor from the 100% veteran-alone row (1.036) and requires every 2027 amount to be within $3 of last year's × factor, which catches a mistyped digit; a one-off check also confirmed cents are consistent within each rating and the 100% rows are within 2 cents. `verifiedBy` stays null until the reviewer checks the table.

@@ -4,11 +4,12 @@
  *   npm run seo:audit                                 audits SITE.url (the canonical origin)
  *   npm run seo:audit -- https://preview.example.com  audits another origin, expecting SITE.url canonicals
  *
- * Fails (exit 1) when: the canonical origin redirects, robots.txt points to another sitemap, any sitemap URL
- * redirects or errors, or a listed page breaks the on-page rules in src/lib/seo-audit.ts.
+ * Fails (exit 1) when: the canonical origin redirects, robots.txt points to another sitemap, the home page's
+ * favicons or Organization logo are missing or don't load, any sitemap URL redirects or errors, or a listed
+ * page breaks the on-page rules in src/lib/seo-audit.ts.
  */
 import { SITE } from "../src/content/site";
-import { auditIndexablePage, parseSitemapUrls, type SeoIssue } from "../src/lib/seo-audit";
+import { auditIndexablePage, auditSearchIcons, organizationLogoUrl, parseSitemapUrls, readIconLinks, readPageFacts, type SeoIssue } from "../src/lib/seo-audit";
 
 const CONCURRENCY = 6;
 const HEADERS = { "user-agent": "seo-audit-script/1.0 (+site owner check)" };
@@ -34,6 +35,21 @@ async function auditUrl(canonicalUrl: string, origin: string): Promise<Finding> 
   return { url: canonicalUrl, issues: auditIndexablePage(await response.text(), canonicalUrl) };
 }
 
+/** Favicon links, /favicon.ico and the Organization logo: present, and each answers 200 with an image. */
+async function auditBrandImages(homeHtml: string, origin: string): Promise<SeoIssue[]> {
+  const icons = readIconLinks(homeHtml);
+  const issues = auditSearchIcons(icons);
+  const logo = organizationLogoUrl(readPageFacts(homeHtml).jsonLd);
+  if (!logo) issues.push({ rule: "logo", message: "home page has no Organization logo in its JSON-LD" });
+  const files = [...icons.map((icon) => new URL(icon.href, origin).href), `${origin}/favicon.ico`, ...(logo ? [onOrigin(logo, origin)] : [])];
+  for (const file of files) {
+    const response = await get(file);
+    const type = response.headers.get("content-type") ?? "";
+    if (response.status !== 200 || !type.startsWith("image/")) issues.push({ rule: file.includes("logo") ? "logo" : "favicon", message: `${file} answered ${response.status} ${type}` });
+  }
+  return issues;
+}
+
 async function mapLimited<T, R>(items: readonly T[], limit: number, task: (item: T) => Promise<R>): Promise<R[]> {
   const results: R[] = new Array<R>(items.length);
   let next = 0;
@@ -56,6 +72,7 @@ async function main(): Promise<void> {
 
   const home = await get(`${origin}/`);
   if (home.status !== 200) siteWide.push({ rule: "origin", message: `${origin}/ answered ${home.status}${home.headers.get("location") ? ` → ${home.headers.get("location")}` : ""}; SITE.url must be the host that serves 200` });
+  else siteWide.push(...(await auditBrandImages(await home.text(), origin)));
 
   const robots = await get(`${origin}/robots.txt`);
   const robotsText = robots.status === 200 ? await robots.text() : "";

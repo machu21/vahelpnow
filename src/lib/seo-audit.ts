@@ -107,6 +107,60 @@ export function auditIndexablePage(html: string, url: string): SeoIssue[] {
   return issues;
 }
 
+export interface IconLink {
+  readonly rel: string;
+  readonly href: string;
+  readonly type: string | null;
+  readonly sizes: string | null;
+}
+
+const ICON_RELS = /^(icon|shortcut icon|apple-touch-icon)$/i;
+
+/** Icon `<link>` tags. Google picks the search-result favicon from these on the home page. */
+export function readIconLinks(html: string): IconLink[] {
+  return [...html.matchAll(/<link\b[^>]*>/g)].flatMap(([tag]) => {
+    const attr = (name: string) => first(tag, new RegExp(`\\s${name}="([^"]*)"`));
+    const rel = attr("rel");
+    const href = attr("href");
+    return rel && href && ICON_RELS.test(rel) ? [{ rel, href, type: attr("type"), sizes: attr("sizes") }] : [];
+  });
+}
+
+/**
+ * Favicon rules for Google Search (developers.google.com/search/docs/appearance/favicon-in-search):
+ * a `rel="icon"` on the home page, square and larger than 48px (we require a multiple of 48), plus
+ * /favicon.ico, which Bing and browsers request when a page names no icon.
+ */
+export function auditSearchIcons(icons: readonly IconLink[]): SeoIssue[] {
+  const issues: SeoIssue[] = [];
+  const relIcons = icons.filter((icon) => /icon$/i.test(icon.rel) && !/apple/i.test(icon.rel));
+  if (!relIcons.length) issues.push({ rule: "favicon", message: 'home page has no <link rel="icon">' });
+  if (!relIcons.some((icon) => icon.href.split("?")[0]?.endsWith("/favicon.ico"))) issues.push({ rule: "favicon", message: "home page does not link /favicon.ico" });
+  const squareSizes = relIcons.flatMap((icon) => (icon.sizes ?? "").split(/\s+/)).flatMap((size) => {
+    const match = /^(\d+)x(\d+)$/.exec(size);
+    return match && match[1] === match[2] ? [Number(match[1])] : [];
+  });
+  if (!squareSizes.some((size) => size >= 48 && size % 48 === 0)) issues.push({ rule: "favicon", message: "no square raster icon at a multiple of 48px (48, 96, 144, 192…)" });
+  return issues;
+}
+
+function jsonLdNodes(value: unknown): unknown[] {
+  if (Array.isArray(value)) return value.flatMap(jsonLdNodes);
+  if (typeof value !== "object" || value === null) return [];
+  return [value, ...Object.values(value).flatMap(jsonLdNodes)];
+}
+
+const organizationLogo = z.object({ "@type": z.literal("Organization"), logo: z.union([z.string(), z.object({ url: z.string() }).passthrough()]) }).passthrough();
+
+/** The Organization `logo` URL Google uses for the brand logo in Search, or null. */
+export function organizationLogoUrl(jsonLd: readonly unknown[]): string | null {
+  for (const node of jsonLd.flatMap(jsonLdNodes)) {
+    const parsed = organizationLogo.safeParse(node);
+    if (parsed.success) return typeof parsed.data.logo === "string" ? parsed.data.logo : parsed.data.logo.url;
+  }
+  return null;
+}
+
 /** `<loc>` values from a sitemap. */
 export function parseSitemapUrls(xml: string): string[] {
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => decode(match[1] ?? "").trim());

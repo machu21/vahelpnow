@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { SITE } from "../../src/content/site";
-import { auditIndexablePage, parseSitemapUrls, readPageFacts } from "../../src/lib/seo-audit";
+import { auditIndexablePage, auditSearchIcons, organizationLogoUrl, parseSitemapUrls, readIconLinks, readPageFacts } from "../../src/lib/seo-audit";
 
 /**
  * Same rules as `npm run seo:audit`, run against the local production build. HTTP-level checks, so they run
@@ -66,5 +66,20 @@ test.describe("search engine readiness", () => {
     }
     const guideCard = cardPaths.find((card) => card.startsWith("/guides/")) ?? "";
     expect((await request.get(guideCard.replace("/va-claim-exam/", "/made-up/"))).status()).toBe(404);
+  });
+
+  test("the home page gives Google a favicon it can show in results and an Organization logo", async ({ request }) => {
+    const html = await (await request.get("/")).text();
+    const icons = readIconLinks(html);
+    expect(auditSearchIcons(icons)).toEqual([]);
+
+    const logo = organizationLogoUrl(readPageFacts(html).jsonLd);
+    expect(logo).toBe(`${SITE.url}/logo.png`);
+    const files = [...icons.map((icon) => icon.href), "/favicon.ico", new URL(logo ?? "about:blank").pathname];
+    for (const href of files) {
+      const response = await request.get(href, { maxRedirects: 0 });
+      expect(response.status(), href).toBe(200);
+      expect(response.headers()["content-type"], href).toMatch(/^image\//);
+    }
   });
 });

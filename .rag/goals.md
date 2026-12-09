@@ -26,7 +26,8 @@ Status: `[ ]` open · `[~]` in progress · `[x]` done and passed the Test Engine
 ## SEO (ADR-014, 2026-12-09)
 - [x] Canonical host fixed (www), full metadata and share cards on every page, linked JSON-LD graph, dated sitemap with images, thin state pages noindexed, preview builds blocked, live audit (`npm run seo:audit`). Gate 2026-12-09: typecheck, lint, 221 unit, build, 125 E2E green; audit of the local build 67 URLs / 0 problems (live site before deploy: 212 problems)
 - [x] Search Console verified 2026-12-10: Domain property `vahelpnow.com` via a `google-site-verification` TXT record at Namecheap (DNS host). `NEXT_PUBLIC_GSC_VERIFICATION` stays blank. Keep the TXT record
-- [ ] Owner: submit `https://www.vahelpnow.com/sitemap.xml` in Search Console; Bing Webmaster Tools (import from Search Console)
+- [x] Sitemap submitted in Search Console 2026-12-10. It showed "Couldn't fetch" with no "Last read" before Google's first read; the URL Inspection live test passed and a Playwright crawl as Googlebot found all 68 URLs at 200. If it still says "Couldn't fetch" after 48 h, remove and resubmit
+- [ ] Owner: Bing Webmaster Tools (import from Search Console)
 - [x] Run `npm run seo:audit` against production after the next deploy (2026-12-09: 67 URLs, 0 problems)
 - [ ] Per-rating rate pages (e.g. what 70% pays with each household), generated from the rate table
 - [ ] Reviewer bio page and `Person` reviewer markup once the reviewer exists (E-E-A-T)
