@@ -5,7 +5,7 @@ import { CRISIS_LINE, SITE, VA_CONTACT } from "@/content/site";
 import { BANNED_PHRASES } from "@/lib/copy-lint";
 import { guidePath } from "@/services/content";
 import { formatUsd } from "@/services/va-math";
-import type { Guide } from "@/types/domain";
+import type { Guide, GuideSection } from "@/types/domain";
 
 const RULES = `You are the website assistant for ${SITE.name}, an independent website that explains U.S. veterans' (VA) benefits in plain English. ${SITE.name} is NOT the U.S. Department of Veterans Affairs and is not affiliated with it.
 
@@ -41,13 +41,25 @@ function rateLines(): string {
   return lines.join("\n");
 }
 
+function sectionLines(section: GuideSection): string[] {
+  const { heading, paragraphs, steps = [], bullets = [], table, example, note } = section;
+  return [
+    `${heading}: ${paragraphs.join(" ")}`,
+    ...steps.map((step, index) => `${index + 1}. ${step.title}: ${step.body}`),
+    ...bullets.map((bullet) => `- ${bullet}`),
+    ...(table ? [`${table.caption}:`, ...table.rows.map((row) => `- ${row.map((cell, index) => `${table.columns[index] ?? ""}: ${cell}`).join("; ")}`)] : []),
+    ...(example ? [`Example, ${example.title}: ${example.paragraphs.join(" ")}`] : []),
+    ...(note ? [note] : []),
+  ];
+}
+
 function guideLines(guides: readonly Guide[]): string {
   if (guides.length === 0) return "No reviewed guides are published yet. For process questions, point to VA.gov and [Free help](/free-help).";
   return guides
     .map((guide) =>
       [
         `## ${guide.title} (page ${guidePath(guide)})`,
-        ...guide.sections.flatMap((section) => [`${section.heading}: ${section.paragraphs.join(" ")}`, ...(section.bullets ?? []).map((bullet) => `- ${bullet}`)]),
+        ...guide.sections.flatMap(sectionLines),
         ...guide.faqs.map((faq) => `Q: ${faq.question} A: ${faq.answer}`),
         `Sources: ${guide.sources.map((source) => source.url).join(", ")}`,
       ].join("\n"),

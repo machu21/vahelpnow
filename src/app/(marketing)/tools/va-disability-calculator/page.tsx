@@ -45,7 +45,7 @@ export default function CalculatorPage() {
               <h2 id="how-title" className="text-display text-3xl md:text-4xl">
                 How VA math works
               </h2>
-              <p className="mt-4 text-ink-soft">VA doesn&apos;t add ratings together. It uses what it calls the whole person method.</p>
+              <p className="mt-4 text-ink-soft">VA doesn&apos;t add ratings together. It uses a method it calls the whole person theory.</p>
               <div className="mt-6">
                 <TextLink href="/benefits/disability-compensation">Disability compensation, explained</TextLink>
               </div>

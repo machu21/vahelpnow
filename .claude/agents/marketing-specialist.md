@@ -22,7 +22,7 @@ Run `npm run rag -- "<topic>"`. Read every hit in `.rag/mistakes.md`; several ar
 - Pages that discuss mental health or crisis must surface the Veterans Crisis Line (`CRISIS_LINE` in `src/content/site.ts`).
 
 ## Where content lives
-- Hubs and guides: `src/content/guides.ts` (typed `Guide`). Trust pages: `src/content/documents.ts`.
+- Hubs and guides: `src/content/guides/` (typed `Guide`; VA pages in `sources.ts`, one module per topic). New pages start as `unlisted` drafts. Trust pages: `src/content/documents.ts`.
 - Images: `src/content/images.ts` slots + prompts (`npm run images:prompts`). No uniforms with insignia, no VA logos or seals.
 
 ## Voice

@@ -22,6 +22,18 @@ const STATIC_PATHS = [
 
 export const guidePath = (guide: Pick<Guide, "kind" | "slug">) => `/${guide.kind === "benefit" ? "benefits" : "guides"}/${guide.slug}`;
 
+/** False for a draft that is still `unlisted`: reachable by URL for the reviewer, linked from nowhere on the site. */
+export const isListed = (guide: Guide) => guide.status === "reviewed" || !guide.unlisted;
+
+/** Hubs or guides shown in lists, cards and the footer. */
+export const listedGuides = (kind: Guide["kind"]): readonly Guide[] => GUIDES.filter((guide) => guide.kind === kind && isListed(guide));
+
+/** True for pages readers may be sent to: false for unlisted drafts and for guides not written yet. */
+export function isListedPath(path: string): boolean {
+  const guide = GUIDES.find((item) => guidePath(item) === path);
+  return guide ? isListed(guide) : listAllPaths().includes(path);
+}
+
 /** Every page that exists, drafts included. */
 export function listAllPaths(): string[] {
   return [...STATIC_PATHS, ...GUIDES.map(guidePath), ...STATES.map(statePath)];

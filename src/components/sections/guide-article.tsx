@@ -4,20 +4,22 @@ import { AdSlot } from "@/components/ads/ad-slot";
 import { TextLink } from "@/components/ui/button";
 import { EditorialImage } from "@/components/ui/editorial-image";
 import { JsonLdScript } from "@/components/ui/json-ld";
-import { Container, Eyebrow, Grid } from "@/components/ui/layout";
+import { Container, Eyebrow, Grid, Star } from "@/components/ui/layout";
 import { GuideCover } from "@/components/visuals/guide-cover";
 import { getGuide } from "@/content/guides";
 import { getReviewer } from "@/content/reviewers";
 import { SITE } from "@/content/site";
-import { formatDate, guidePath } from "@/services/content";
+import { formatDate, guidePath, isListed } from "@/services/content";
 import { guideJsonLd } from "@/services/structured-data";
 import type { Guide } from "@/types/domain";
+import { GuideSectionBlock } from "./guide-section";
 
 export const CATEGORY_LABELS: Readonly<Record<Guide["category"], string>> = {
   disability: "Disability",
   "health-care": "Health care",
   education: "Education",
   housing: "Home loans",
+  pension: "Pension",
   claims: "Claims",
   appeals: "Reviews and appeals",
 };
@@ -43,7 +45,7 @@ function ReviewStatus({ guide }: { readonly guide: Guide }) {
 
 export function GuideArticle({ guide }: { readonly guide: Guide }) {
   const pageType = guide.kind === "benefit" ? "benefit" : "guide";
-  const related = guide.related.map((slug) => getGuide(slug)).filter((item): item is Guide => item !== undefined);
+  const related = guide.related.map((slug) => getGuide(slug)).filter((item): item is Guide => item !== undefined && isListed(item));
 
   return (
     <>
@@ -108,26 +110,23 @@ export function GuideArticle({ guide }: { readonly guide: Guide }) {
             </nav>
 
             <div className="col-span-4 md:col-span-7 md:col-start-5">
+              <section aria-labelledby="key-points" className="mb-12 border-t-4 border-signal bg-stone px-5 py-6 sm:px-7">
+                <h2 id="key-points" className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-mute">
+                  In short
+                </h2>
+                <ul className="mt-4 space-y-3">
+                  {guide.keyPoints.map((point) => (
+                    <li key={point} className="flex gap-3 text-[1.0625rem]">
+                      <Star className="mt-1.5 h-3 w-3 shrink-0 text-signal" />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
               {guide.sections.map((section, index) => (
                 <Fragment key={section.heading}>
-                  <section id={`s${index + 1}`} className="scroll-mt-24 border-t border-hairline pt-8 pb-10 first:border-t-0 first:pt-0">
-                    <h2 className="text-2xl font-semibold tracking-[-0.025em] md:text-3xl">{section.heading}</h2>
-                    {section.paragraphs.map((paragraph) => (
-                      <p key={paragraph.slice(0, 40)} className="mt-5 text-[1.125rem] leading-[1.7] text-ink-soft">
-                        {paragraph}
-                      </p>
-                    ))}
-                    {section.bullets ? (
-                      <ul className="mt-5 space-y-2">
-                        {section.bullets.map((bullet) => (
-                          <li key={bullet} className="flex gap-3 text-[1.0625rem] text-ink-soft">
-                            <span aria-hidden="true" className="bg-signal-gradient mt-3 block h-[2px] w-3 shrink-0" />
-                            {bullet}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </section>
+                  <GuideSectionBlock id={`s${index + 1}`} section={section} />
                   {index === 0 && guide.sections.length > 1 ? <AdSlot placement="in-article-1" pageType={pageType} /> : null}
                   {index === 2 && guide.sections.length > 3 ? <AdSlot placement="in-article-2" pageType={pageType} /> : null}
                 </Fragment>

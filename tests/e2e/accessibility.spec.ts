@@ -1,12 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { GUIDES } from "../../src/content/guides";
+import { guidePath } from "../../src/services/content";
 
 const PAGES = [
   "/",
   "/benefits",
-  "/benefits/disability-compensation",
   "/guides",
-  "/guides/intent-to-file",
   "/tools/va-disability-calculator",
   "/rates/disability-compensation",
   "/free-help",
@@ -18,7 +18,9 @@ const PAGES = [
   "/privacy",
   "/terms",
   "/contact",
-] as const;
+  // Every hub and guide, unlisted drafts included: their tables and examples differ page by page.
+  ...GUIDES.map(guidePath),
+];
 
 for (const path of PAGES) {
   test(`${path} has no WCAG A/AA violations`, async ({ page }) => {

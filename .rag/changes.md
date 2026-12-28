@@ -4,6 +4,13 @@ Newest first. Each entry: date, agent, decision, why, consequences.
 
 ---
 
+## ADR-017 · 2026-12-28 · Marketing Specialist (lead), Senior Developer, Test Engineer · Richer guide format, sources per section, unlisted drafts
+**Why:** AdSense refused the site for "low value content" (2026-12-27): 8 thin drafts plus 54 list-based state pages.
+**Decision:** `src/content/guides.ts` became `src/content/guides/`: `sources.ts` (VA.gov pages), `define.ts` (`defineGuide()`, `DRAFT`, `payAlone()`) and one module per topic (`benefits`, `claims`, `toxic-exposure`, `reviews`). The import path is unchanged. Sections can hold steps, a table, an example, a note and in-site links, and each lists its own sources, so a reviewer can check it alone; `defineGuide()` builds the page's source list from them. `ComparisonTable` stacks rows on phones and repeats every column label, the first one included.
+**Unlisted drafts:** new pages carry `unlisted: true`: noindex, open by URL for the reviewer, linked from no page (`isListed()`, `isListedPath()`, `listedGuides()` in `services/content.ts`). The flag is ignored once a guide is reviewed. Links to unlisted pages are already written and appear by themselves on review.
+**Checks:** `tests/unit/guide-structure.test.ts` (depth, sources per section, table shape, links, unlisted rules); dates written beside live pay amounts must match `CURRENT_RATES` in prose, captions and examples; axe and phone overflow run on every guide.
+**Consequences:** pages quote yearly figures typed by hand (GI Bill each August 1; pension and disability each December 1; health copays each January 1). Re-check them on those dates. The assistant's knowledge pack grows as guides are reviewed: check its size first.
+
 ## ADR-016 · 2026-12-10 · Senior Developer (lead), Test Engineer · Favicons Google can show in Search
 **Found live:** the home page linked only `icon.svg` (plus the 180px apple-touch icon), and `/favicon.ico` answered a 404 HTML page. Google's favicon service had no icon for the site yet (it hadn't crawled), and Search Console showed the default globe.
 **Decision:** `src/app/favicon.ico` (16/32/48 px, PNG-encoded entries) and `src/app/icon1.png` (192 px, a multiple of 48 as Google recommends) are rasterised from `src/app/icon.svg`, which stays the browser-tab icon. Next.js links all of them from the root layout. The Organization logo (`/logo.png`, 512 px, navy square that reads on white) was already correct. If `icon.svg` changes, regenerate both files from it with sharp.

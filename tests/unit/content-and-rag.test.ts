@@ -33,8 +33,10 @@ describe("guide content (YMYL rules)", () => {
 
   it("states the effective date of the rate table the site currently uses", () => {
     const effective = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${CURRENT_RATES.effectiveDate}T00:00:00Z`));
-    const mentions = GUIDES.flatMap((guide) => guide.sections.flatMap((section) => section.paragraphs)).flatMap((text) => [...text.matchAll(/took effect on (\w+ \d{1,2}, \d{4})/g)].map((match) => match[1]));
-    expect(mentions.length).toBeGreaterThan(0);
+    // Amounts come from CURRENT_RATES, so any date written beside them (prose, captions, examples) has to match that table.
+    const texts = GUIDES.flatMap((guide) => guide.sections.flatMap((section) => [...section.paragraphs, section.table?.caption ?? "", ...(section.example?.paragraphs ?? [])]));
+    const mentions = texts.flatMap((text) => [...text.matchAll(/(?:took effect on|Monthly VA rates effective|at VA rates effective) (\w+ \d{1,2}, \d{4})/g)].map((match) => match[1]));
+    expect(mentions.length).toBeGreaterThanOrEqual(4);
     for (const date of mentions) expect(date).toBe(effective);
   });
 

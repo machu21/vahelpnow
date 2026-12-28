@@ -3,8 +3,7 @@ import { GuideList } from "@/components/sections/guide-list";
 import { PageIntro } from "@/components/sections/page-intro";
 import { JsonLdScript } from "@/components/ui/json-ld";
 import { Container, Section } from "@/components/ui/layout";
-import { GUIDES } from "@/content/guides";
-import { guidePath, pageMetadata } from "@/services/content";
+import { guidePath, listedGuides, pageMetadata } from "@/services/content";
 import { collectionJsonLd } from "@/services/structured-data";
 
 const PAGE = {
@@ -15,7 +14,7 @@ const PAGE = {
 
 export const metadata = pageMetadata(PAGE);
 
-const guides = GUIDES.filter((guide) => guide.kind === "guide");
+const guides = listedGuides("guide");
 
 export default function GuidesPage() {
   return (

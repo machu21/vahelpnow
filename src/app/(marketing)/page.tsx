@@ -8,11 +8,11 @@ import { JsonLdScript } from "@/components/ui/json-ld";
 import { Container, Eyebrow, Grid, Section, SectionHeading, Star } from "@/components/ui/layout";
 import { GuideCover } from "@/components/visuals/guide-cover";
 import { VaMathFigure } from "@/components/visuals/va-math-figure";
-import { GUIDES, SOURCES } from "@/content/guides";
+import { SOURCES } from "@/content/guides";
 import { CLAIM_STEPS, HOME_FAQS, KEY_NUMBERS } from "@/content/home";
 import { CURRENT_RATES } from "@/content/rates/current";
 import { SITE } from "@/content/site";
-import { formatDate, guidePath, pageMetadata } from "@/services/content";
+import { formatDate, guidePath, listedGuides, pageMetadata } from "@/services/content";
 import { webPageJsonLd } from "@/services/structured-data";
 import { formatUsd, veteranAloneRates } from "@/services/va-math";
 
@@ -32,8 +32,8 @@ const PROMISES = [
 ] as const;
 
 export default function HomePage() {
-  const hubs = GUIDES.filter((guide) => guide.kind === "benefit");
-  const guides = GUIDES.filter((guide) => guide.kind === "guide");
+  const hubs = listedGuides("benefit");
+  const guides = listedGuides("guide");
   const rates = veteranAloneRates(CURRENT_RATES);
   const topRate = rates[rates.length - 1]?.monthly ?? 0;
   const effective = formatDate(CURRENT_RATES.effectiveDate);

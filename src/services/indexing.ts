@@ -7,7 +7,7 @@ import { CURRENT_RATES } from "@/content/rates/current";
 import { SITE } from "@/content/site";
 import { DIRECTORY_PATH, statePath } from "@/content/us-states";
 import { directoryMeta, hasListings, stateSummaries } from "@/services/accreditation/directory";
-import { guidePath, listPublicPaths } from "@/services/content";
+import { guidePath, listedGuides, listPublicPaths } from "@/services/content";
 import { absoluteUrl } from "@/services/structured-data";
 
 /** Latest of several ISO dates (date-only strings sort correctly as text). */
@@ -23,13 +23,13 @@ function lastModifiedByPath(): ReadonlyMap<string, string> {
   const syncedAt = directoryMeta().syncedAt;
   const ratesDate = CURRENT_RATES.retrievedOn;
   const dates = new Map<string, string>([
-    ["/", latestDate([ratesDate, ...GUIDES.map((guide) => guide.updatedOn)]) ?? ratesDate],
+    ["/", latestDate([ratesDate, ...[...listedGuides("benefit"), ...listedGuides("guide")].map((guide) => guide.updatedOn)]) ?? ratesDate],
     ["/tools/va-disability-calculator", ratesDate],
     ["/rates/disability-compensation", ratesDate],
     [DIRECTORY_PATH, syncedAt],
   ]);
   for (const kind of ["benefit", "guide"] as const) {
-    const updated = latestDate(GUIDES.filter((guide) => guide.kind === kind).map((guide) => guide.updatedOn));
+    const updated = latestDate(listedGuides(kind).map((guide) => guide.updatedOn));
     if (updated) dates.set(kind === "benefit" ? "/benefits" : "/guides", updated);
   }
   for (const guide of GUIDES) dates.set(guidePath(guide), guide.updatedOn);

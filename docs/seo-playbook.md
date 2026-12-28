@@ -29,7 +29,7 @@
 1. **Rate table: done 2026-12-09** (VA's December 1, 2026 table, ADR-015). The reviewer still needs to check it and set `verifiedBy`. Each December, add the new `src/content/rates/<year>.ts` and point `rates/current.ts` at it on the day VA publishes.
 2. **Google Search Console. Verified 2026-12-10** as the Domain property `vahelpnow.com` (covers www and the bare domain) by a `google-site-verification` TXT record at Namecheap, which hosts the DNS. Keep that record next to the SPF record; `NEXT_PUBLIC_GSC_VERIFICATION` stays blank. Still to do: submit `https://www.vahelpnow.com/sitemap.xml`. Use URL Inspection → Request indexing for the calculator, rates page and directory hub.
 3. **Bing Webmaster Tools.** Import the site from Search Console, or set `NEXT_PUBLIC_BING_VERIFICATION`, then submit the sitemap. Bing also supplies results to DuckDuckGo, Copilot and ChatGPT search.
-4. **Name the reviewer.** The 8 drafts become indexable only after sign-off. Add a reviewer bio page at the same time: E-E-A-T (named, credentialed reviewers) carries real weight for YMYL topics.
+4. **Name the reviewer.** The 15 drafts (8 linked, 7 unlisted) become indexable only after sign-off; an unlisted one is also linked from the site from then on. Add a reviewer bio page at the same time: E-E-A-T (named, credentialed reviewers) carries real weight for YMYL topics.
 5. **Run `npm run seo:audit` after each deploy.** It exits non-zero on redirects, wrong canonicals, `noindex` in the sitemap, missing tags or broken JSON-LD.
 6. **Domain.** Keep `www` as the Vercel primary domain. If you ever switch to the bare domain, change `SITE.url` the same day and run the audit.
 

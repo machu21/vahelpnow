@@ -3,8 +3,7 @@ import { BenefitCards } from "@/components/sections/benefit-cards";
 import { PageIntro } from "@/components/sections/page-intro";
 import { JsonLdScript } from "@/components/ui/json-ld";
 import { Container, Section } from "@/components/ui/layout";
-import { GUIDES } from "@/content/guides";
-import { guidePath, pageMetadata } from "@/services/content";
+import { guidePath, listedGuides, pageMetadata } from "@/services/content";
 import { collectionJsonLd } from "@/services/structured-data";
 
 const PAGE = {
@@ -15,7 +14,7 @@ const PAGE = {
 
 export const metadata = pageMetadata(PAGE);
 
-const hubs = GUIDES.filter((guide) => guide.kind === "benefit");
+const hubs = listedGuides("benefit");
 
 export default function BenefitsPage() {
   return (

@@ -2,9 +2,9 @@ import Link from "next/link";
 import { PrivacyChoicesLink } from "@/components/ads/privacy-choices";
 import { Container, Grid, Hairline } from "@/components/ui/layout";
 import { Logo } from "@/components/ui/logo";
-import { GUIDES } from "@/content/guides";
 import { FOOTER_NAV, PRIMARY_NAV } from "@/content/navigation";
 import { CRISIS_LINE, SITE, VA_CONTACT } from "@/content/site";
+import { guidePath, listedGuides } from "@/services/content";
 
 function FooterColumn({ title, links }: { readonly title: string; readonly links: readonly { href: string; label: string }[] }) {
   return (
@@ -42,8 +42,8 @@ export function CrisisLine({ tone = "ink" }: { readonly tone?: "ink" | "paper" }
 }
 
 export function SiteFooter() {
-  const hubs = GUIDES.filter((guide) => guide.kind === "benefit").map((guide) => ({
-    href: `/benefits/${guide.slug}`,
+  const hubs = listedGuides("benefit").map((guide) => ({
+    href: guidePath(guide),
     label: guide.title.split(/[:,]/)[0] ?? guide.title,
   }));
   return (

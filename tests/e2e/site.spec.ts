@@ -23,6 +23,19 @@ test.describe("trust layer", () => {
   });
 });
 
+test.describe("unlisted drafts", () => {
+  test("open by URL for the reviewer, marked as drafts, but no list or guide links to them", async ({ page }) => {
+    await page.goto("/guides/supplemental-claim");
+    await expect(page.getByRole("note")).toContainText("Draft, awaiting expert review");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+
+    for (const path of ["/", "/benefits", "/guides", "/guides/decision-reviews", "/benefits/disability-compensation"]) {
+      await page.goto(path);
+      await expect(page.locator('a[href="/guides/supplemental-claim"], a[href="/guides/pact-act"], a[href="/benefits/pension"]'), path).toHaveCount(0);
+    }
+  });
+});
+
 test.describe("disability calculator", () => {
   test("combines 50% and 30% to 70% and shows VA's published payment with a spouse", async ({ page }) => {
     await page.goto("/tools/va-disability-calculator");

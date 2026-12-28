@@ -77,7 +77,8 @@ export const HUB_FACTS: Readonly<Record<string, string>> = {
   "disability-compensation": "VA combines ratings with the whole person method, then rounds to the nearest 10.",
   "health-care": "The PACT Act expanded care for veterans exposed to burn pits, Agent Orange and other toxic substances.",
   "gi-bill": "Programs include the Post-9/11 GI Bill and the Montgomery GI Bill Active Duty and Selected Reserve.",
-  "home-loans": "VA says nearly 90% of VA-backed loans are made with no down payment.",
+  "home-loans": "VA says that in most cases VA-backed home loans don't require a down payment.",
+  pension: "For wartime veterans with limited income. The disability doesn't have to be connected to service.",
 };
 
 const FAQ_PICKS = [
