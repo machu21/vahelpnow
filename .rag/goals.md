@@ -66,6 +66,8 @@ Status: `[ ]` open · `[~]` in progress · `[x]` done and passed the Test Engine
 - [x] Rewrite the 8 drafts in depth (`src/content/guides/`)
 - [x] Add 7 guides as unlisted drafts: va-disability-rating-increase, secondary-service-connection, pact-act, supplemental-claim, higher-level-review, board-appeal, and the pension hub
 - [x] Second fact-check of all 15 against saved VA.gov text, E2E run and a visual check on phone and desktop (2026-12-28)
+- [x] Google Form for the reviewer: `scripts/reviewer-form.gs` builds it (paste into script.google.com). Owner ran it in Google on 2026-12-28 and confirmed it works
+- [~] Google Form for readers who are not veterans or accredited: `scripts/reader-form.gs` (feedback only, never counts as a review). Routes and links checked with a stand-in, not yet run in Google
 - [ ] Named reviewer signs off each page; only then reapply to AdSense
 - [ ] Before most guides are reviewed: send the assistant only the guides a question needs. All 15 make a prompt of about 27,000 tokens (1,500 today), and `CHAT_DAILY_TOKEN_BUDGET` (1.5M, prompt included) would run out after about 55 messages a day
 - [ ] Yearly figures typed by hand in guides: re-check GI Bill each August 1, pension each December 1, health copays each January 1
