@@ -23,15 +23,26 @@ test.describe("trust layer", () => {
   });
 });
 
+test.describe("reviewed guides", () => {
+  test("name the reviewer and both dates, can be indexed, and are linked from the index", async ({ page }) => {
+    await page.goto("/guides/higher-level-review");
+    await expect(page.getByText(/^Reviewed by Jose Mendoza, U\.S\. Navy veteran, on Dec 29, 2026\. Updated Dec 30, 2026\.$/)).toBeVisible();
+    await expect(page.getByText("Draft, awaiting expert review")).toHaveCount(0);
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+    await page.goto("/guides");
+    await expect(page.locator('a[href="/guides/higher-level-review"]').first()).toBeVisible();
+  });
+});
+
 test.describe("unlisted drafts", () => {
   test("open by URL for the reviewer, marked as drafts, but no list or guide links to them", async ({ page }) => {
-    await page.goto("/guides/supplemental-claim");
+    await page.goto("/guides/pact-act");
     await expect(page.getByRole("note")).toContainText("Draft, awaiting expert review");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 
     for (const path of ["/", "/benefits", "/guides", "/guides/decision-reviews", "/benefits/disability-compensation"]) {
       await page.goto(path);
-      await expect(page.locator('a[href="/guides/supplemental-claim"], a[href="/guides/pact-act"], a[href="/benefits/pension"]'), path).toHaveCount(0);
+      await expect(page.locator('a[href="/guides/secondary-service-connection"], a[href="/guides/pact-act"], a[href="/guides/va-disability-rating-increase"]'), path).toHaveCount(0);
     }
   });
 });

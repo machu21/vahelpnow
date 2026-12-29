@@ -2,7 +2,7 @@ import { CURRENT_RATES } from "@/content/rates/current";
 import type { DependentRating } from "@/content/rates/types";
 import { CRISIS_LINE } from "@/content/site";
 import { formatUsd } from "@/services/va-math";
-import { defineGuide, DRAFT } from "./define";
+import { defineGuide, DRAFT, reviewedBy } from "./define";
 import { SOURCES as S } from "./sources";
 
 /** One row of the pay table: alone, with a spouse, with a spouse and one child under 18. */
@@ -248,10 +248,10 @@ export const BENEFIT_HUBS = [
         heading: "What it costs",
         paragraphs: [
           "Some veterans pay nothing. If you have a service-connected rating of 10% or higher, you don't pay copays for outpatient or inpatient care. In priority group 1, you don't pay for medications either.",
-          "Others may pay a copay for care that isn't related to service. These are some of VA's rates effective January 1, 2026.",
+          "Others may pay a copay for care that isn't related to service. These are some of VA's rates effective January 1, 2027. They are the same as in 2026.",
         ],
         table: {
-          caption: "Selected VA copays, effective January 1, 2026, for veterans who have to pay them",
+          caption: "Selected VA copays, effective January 1, 2027, for veterans who have to pay them",
           columns: ["Care", "Copay"],
           rows: [
             ["Primary care visit", "$15"],
@@ -337,9 +337,9 @@ export const BENEFIT_HUBS = [
       },
     ],
     related: ["disability-compensation", "pact-act", "pension"],
-    ...DRAFT,
+    ...reviewedBy("jose-mendoza", "2026-12-29"),
     publishedOn: "2026-11-26",
-    updatedOn: "2026-12-28",
+    updatedOn: "2026-12-30",
   }),
   defineGuide({
     slug: "gi-bill",
@@ -436,6 +436,21 @@ export const BENEFIT_HUBS = [
         sources: [S.post911Rates, S.post911],
       },
       {
+        heading: "Short and accelerated classes",
+        paragraphs: [
+          "A short class can count for more than its credits suggest. For undergraduate classes in a term shorter or longer than a standard semester or quarter, VA converts your credits into equivalent credits. It then compares those with full time. A light load on paper can come out as full time.",
+        ],
+        example: {
+          title: "4 credits in a 6-week summer session",
+          paragraphs: [
+            "VA gives this one, for an undergraduate at a school on the semester system. 4 credits times 18 weeks, divided by 6 weeks, is 12 equivalent credits.",
+            "Where 12 credits is full time, that student counts as full time, and gets the full housing allowance for their benefit percentage.",
+          ],
+        },
+        note: "If you take two classes of different lengths, your rate can drop when the shorter one ends. At 50% or less, housing pay stops. Graduate programs use the school's own measure of full time. Ask your school's certifying official how your classes will be reported.",
+        sources: [S.schoolMath, S.post911Rates],
+      },
+      {
         heading: "Choosing one, and using two",
         paragraphs: [
           "You can use only one GI Bill program for a single period of service, and you can't switch once you have chosen. VA's GI Bill Comparison Tool shows what each would pay at a given school. Check it before you apply.",
@@ -492,9 +507,9 @@ export const BENEFIT_HUBS = [
     ],
     faqSources: [S.giBill],
     related: ["home-loans", "health-care"],
-    ...DRAFT,
+    ...reviewedBy("jose-mendoza", "2026-12-29"),
     publishedOn: "2026-11-26",
-    updatedOn: "2026-12-28",
+    updatedOn: "2026-12-30",
   }),
   defineGuide({
     slug: "home-loans",
@@ -656,7 +671,7 @@ export const BENEFIT_HUBS = [
     ],
     faqSources: [S.homeLoans],
     related: ["disability-compensation", "gi-bill"],
-    ...DRAFT,
+    ...reviewedBy("jose-mendoza", "2026-12-29"),
     publishedOn: "2026-11-26",
     updatedOn: "2026-12-28",
   }),
@@ -817,8 +832,7 @@ export const BENEFIT_HUBS = [
     ],
     faqSources: [S.pension],
     related: ["disability-compensation", "health-care", "intent-to-file"],
-    ...DRAFT,
-    unlisted: true,
+    ...reviewedBy("jose-mendoza", "2026-12-29"),
     publishedOn: "2026-12-28",
     updatedOn: "2026-12-28",
   }),

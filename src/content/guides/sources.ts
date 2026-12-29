@@ -33,6 +33,8 @@ export const SOURCES = {
   agentOrange: { title: "Agent Orange exposure and disability compensation", url: "https://www.va.gov/disability/eligibility/hazardous-materials-exposure/agent-orange/" },
 
   // Decision reviews
+  clearError: { title: "38 CFR 3.105: correcting a clear and unmistakable error", url: "https://www.ecfr.gov/current/title-38/section-3.105" },
+  reviewRules: { title: "38 CFR 3.2500: review of decisions", url: "https://www.ecfr.gov/current/title-38/section-3.2500" },
   decisionReviews: { title: "VA decision reviews and appeals", url: "https://www.va.gov/decision-reviews/" },
   choosingReview: { title: "Choosing a decision review option", url: "https://www.va.gov/resources/choosing-a-decision-review-option/" },
   reviewFaq: { title: "Decision reviews FAQs", url: "https://www.va.gov/resources/decision-reviews-faqs/" },
@@ -55,6 +57,7 @@ export const SOURCES = {
   giBill: { title: "About GI Bill benefits", url: "https://www.va.gov/education/about-gi-bill-benefits/" },
   giBillCompare: { title: "Compare VA education benefits", url: "https://www.va.gov/resources/compare-va-education-benefits/" },
   post911: { title: "Post-9/11 GI Bill (Chapter 33)", url: "https://www.va.gov/education/about-gi-bill-benefits/post-9-11/" },
+  schoolMath: { title: "VA math for school certifying officials", url: "https://benefits.va.gov/GIBILL/SCO/new-sco/va-math.asp" },
   post911Rates: { title: "Post-9/11 GI Bill rates", url: "https://www.va.gov/education/benefit-rates/post-9-11-gi-bill-rates/" },
   montgomeryActive: { title: "Montgomery GI Bill Active Duty (MGIB-AD)", url: "https://www.va.gov/education/about-gi-bill-benefits/montgomery-active-duty/" },
   montgomeryReserve: { title: "Montgomery GI Bill Selected Reserve (MGIB-SR)", url: "https://www.va.gov/education/about-gi-bill-benefits/montgomery-selected-reserve/" },

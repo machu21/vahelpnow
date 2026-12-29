@@ -19,7 +19,7 @@ describe("guide content (YMYL rules)", () => {
   it("cites at least one primary source on every page, all over https to va.gov or eCFR", () => {
     for (const guide of GUIDES) {
       expect(guide.sources.length, guide.slug).toBeGreaterThan(0);
-      for (const source of guide.sources) expect(source.url, guide.slug).toMatch(/^https:\/\/(www\.va\.gov|www\.ecfr\.gov)\//);
+      for (const source of guide.sources) expect(source.url, guide.slug).toMatch(/^https:\/\/(www\.va\.gov|benefits\.va\.gov|www\.ecfr\.gov)\//);
     }
   });
 

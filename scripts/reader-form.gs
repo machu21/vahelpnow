@@ -96,4 +96,5 @@ function createReaderForm() {
 
   Logger.log("Link for readers: " + form.getPublishedUrl());
   Logger.log("Link for you, to edit the form and read answers: " + form.getEditUrl());
+  Logger.log("BEFORE YOU SEND IT: open the edit link, choose Published, then Manage, and set General access to Anyone with the link. Then open the other link in a private window. It must open without asking for a sign-in.");
 }

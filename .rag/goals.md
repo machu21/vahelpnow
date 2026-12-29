@@ -66,7 +66,11 @@ Status: `[ ]` open · `[~]` in progress · `[x]` done and passed the Test Engine
 - [x] Rewrite the 8 drafts in depth (`src/content/guides/`)
 - [x] Add 7 guides as unlisted drafts: va-disability-rating-increase, secondary-service-connection, pact-act, supplemental-claim, higher-level-review, board-appeal, and the pension hub
 - [x] Second fact-check of all 15 against saved VA.gov text, E2E run and a visual check on phone and desktop (2026-12-28)
-- [x] Google Form for the reviewer: `scripts/reviewer-form.gs` builds it (paste into script.google.com). Owner ran it in Google on 2026-12-28 and confirmed it works
+- [~] Google Form for the reviewer: `scripts/reviewer-form.gs` now builds one form for all 16 pages, submitted once, with a halfway stop for two reviewers (checked with a stand-in, not yet run in Google). The first form, one submission per guide, is live and opens without sign-in; its script is in commit afdd0a1
+- [x] Short review form: `scripts/short-review-form.gs`, two questions per guide in two parts of 8 (the client found the longer forms too long and confusing, 2026-12-29). Use this one. In use; first answers 2026-12-29. The detailed checks stay in the longer script and the checklist doc for our own use
+- [x] Review results, part 2 (Jose Mendoza, U.S. Navy veteran, form of 2026-12-29): all 8 pages approved and published 2026-12-30: decision-reviews, supplemental-claim, higher-level-review, board-appeal, health-care, gi-bill (after short classes were added), home-loans, pension. The owner confirmed on 2026-12-30 that he is a Navy veteran and that he checked the pension page
+- [ ] Part 1 of the review (8 pages: disability-compensation, 5 claim guides, pact-act and the 2027 rate table) still needs a veteran or accredited reviewer
+- [x] Health copays moved to VA's rates effective January 1, 2027 (page updated by VA 2026-12-28; the amounts we list did not change)
 - [~] Google Form for readers who are not veterans or accredited: `scripts/reader-form.gs` (feedback only, never counts as a review). Routes and links checked with a stand-in, not yet run in Google
 - [ ] Named reviewer signs off each page; only then reapply to AdSense
 - [ ] Before most guides are reviewed: send the assistant only the guides a question needs. All 15 make a prompt of about 27,000 tokens (1,500 today), and `CHAT_DAILY_TOKEN_BUDGET` (1.5M, prompt included) would run out after about 55 messages a day

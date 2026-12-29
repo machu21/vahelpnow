@@ -1,5 +1,6 @@
 /**
- * Builds the "VAHelpNow guide review" Google Form.
+ * Builds the "VAHelpNow full guide review" Google Form: every guide in one
+ * form, submitted once. It is for veterans and VA-accredited reviewers.
  *
  * To use it: open https://script.google.com, choose New project, replace
  * everything in the editor with this file, save, then choose Run.
@@ -134,6 +135,20 @@ const PAGES = [
       "Diagnosis for presumptive conditions. The disability compensation page says “You only have to meet the service requirements.” The PACT Act guide says you also need a diagnosis. Which wording should both use?",
       "Camp Lejeune and Gulf War illness. The PACT Act guide covers burn pits, Agent Orange and radiation. It doesn’t mention Camp Lejeune water or undiagnosed Gulf War illness. Should it?",
       "The conditions VA added in January 2025 get one sentence. Do they need more?",
+    ],
+  },
+  {
+    title: "Disability pay rates",
+    url: "https://www.vahelpnow.com/rates/disability-compensation",
+    sources: [
+      ["VA’s table", "https://www.va.gov/disability/compensation-rates/veteran-rates/"],
+    ],
+    statements: [
+      "Every amount matches VA’s table, effective December 1, 2026. Ours was copied on December 9, 2026.",
+      "The added amounts for more children, children in school and a spouse who gets Aid and Attendance match too.",
+    ],
+    questions: [
+      "VA shows $2,383.83 for 80% with one parent, but the pattern in its other 80% rows points to $2,323.83. We show VA’s figure with a caution. Has VA corrected it?",
     ],
   },
   {
@@ -274,50 +289,37 @@ const PAGES = [
       "Aid and Attendance is explained only as an addition to a pension. Should the page say more to veterans who get disability compensation?",
     ],
   },
-  {
-    title: "Disability pay rates",
-    url: "https://www.vahelpnow.com/rates/disability-compensation",
-    sources: [
-      ["VA’s table", "https://www.va.gov/disability/compensation-rates/veteran-rates/"],
-    ],
-    statements: [
-      "Every amount matches VA’s table, effective December 1, 2026. Ours was copied on December 9, 2026.",
-      "The added amounts for more children, children in school and a spouse who gets Aid and Attendance match too.",
-    ],
-    questions: [
-      "VA shows $2,383.83 for 80% with one parent, but the pattern in its other 80% rows points to $2,323.83. We show VA’s figure with a caution. Has VA corrected it?",
-    ],
-  },
 ];
 
-const DETAILS_CHOICE = "My details (fill in once)";
+// The first half ends here, so that two reviewers can share the work.
+const FIRST_HALF = 8;
 
-function createReviewForm() {
-  const form = FormApp.create("VAHelpNow guide review");
+function createFullReviewForm() {
+  const total = PAGES.length;
+  const form = FormApp.create("VAHelpNow full guide review");
   form
     .setDescription(
       "Thank you for checking these guides. VAHelpNow (vahelpnow.com) is an independent website that explains VA benefits in plain English. It isn’t affiliated with VA.\n\n" +
-        "The guides were drafted with AI assistance from VA.gov pages. We need you to catch what is wrong or missing.\n\n" +
+        "The guides were drafted with AI assistance from VA.gov pages. We need you to catch what is wrong or missing: rules that have changed, common exceptions we left out, anything that sounds like a promise, advice you wouldn’t give a veteran, and wording that makes the site look like part of VA.\n\n" +
         "HOW IT WORKS\n" +
-        "1. Send “My details” once.\n" +
-        "2. Then review one page at a time. Submit the form after each page, and choose “Submit another response” for the next one.\n\n" +
+        "1. Fill in your details on this page.\n" +
+        "2. Go through the guides one page at a time. If you skip a guide, choose “I didn’t review this one”.\n" +
+        "3. Submit once, at the end.\n\n" +
+        "TO KEEP YOUR PROGRESS\n" +
+        "Sign in to a Google account before you start. Google then saves your answers as a draft for 30 days, so you can stop and come back. If you aren’t signed in, keep this page open until you submit.\n\n" +
         "Please don’t include any veteran’s name or personal information."
     )
-    .setProgressBar(false)
+    .setProgressBar(true)
     .setAllowResponseEdits(true)
-    .setShowLinkToRespondAgain(true)
-    .setConfirmationMessage("Saved, thank you. To review the next page, choose “Submit another response”.");
+    .setShowLinkToRespondAgain(false)
+    .setConfirmationMessage("Your review is saved. Thank you for your help. To change an answer, choose “Edit your response”.");
 
-  // First page: who is answering, and which page they are reviewing.
-  form.addTextItem().setTitle("Your name").setRequired(true);
-  const picker = form.addListItem().setTitle("What would you like to fill in?").setRequired(true);
-
-  // The reviewer's details. Only these are ever published.
-  const detailsPage = form
-    .addPageBreakItem()
-    .setTitle("My details")
-    .setHelpText("Pages you approve will show “Reviewed by [name], [credential], on [date]”. Fill in only what you agree to have published.");
-  form.addTextItem().setTitle("Name, as it should appear on the site").setRequired(true);
+  // First page: the reviewer's details. Only these are ever published.
+  form
+    .addTextItem()
+    .setTitle("Your name, as it should appear on the site")
+    .setHelpText("Guides you approve will show “Reviewed by [name], [credential], on [date]”. Fill in only what you agree to have published.")
+    .setRequired(true);
   form.addTextItem().setTitle("Credential").setHelpText("For example: VA-accredited claims agent, VSO service officer, or U.S. Army veteran.").setRequired(true);
   form.addTextItem().setTitle("Link or number that lets readers check your accreditation").setHelpText("Leave blank if you aren’t accredited.");
   form.addParagraphTextItem().setTitle("Short bio, 2 or 3 sentences").setRequired(true);
@@ -326,50 +328,54 @@ function createReviewForm() {
     .setTitle("Do you agree to your name, credential, bio and review dates being published on vahelpnow.com?")
     .setChoiceValues(["Yes", "No"])
     .setRequired(true);
+  const start = form
+    .addMultipleChoiceItem()
+    .setTitle("Which guides will you review?")
+    .setHelpText("If two people are sharing the work, one takes the first half and the other takes the second half.")
+    .setRequired(true);
 
-  // One page per guide.
-  const guidePages = PAGES.map((page) => {
+  // One page per guide, in order. Each page leads to the next one.
+  let halfway = null;
+  const guidePages = PAGES.map((page, i) => {
     const compare = page.sources.length ? "\n\nVA pages to compare:\n" + page.sources.map((s) => s[0] + ": " + s[1]).join("\n") : "";
     const breakItem = form
       .addPageBreakItem()
-      .setTitle(page.title)
+      .setTitle(i + 1 + " of " + total + ": " + page.title)
       .setHelpText("Read this page first: " + page.url + (page.url.includes("/rates/") ? "" : "\nThe note under its title should say it was updated on December 27, 2026 or later.") + "\n\nEach section of a guide also lists the VA pages it came from." + compare);
     form
       .addCheckboxItem()
-      .setTitle("Tick each statement you checked and found right")
-      .setHelpText("Leave a box empty if the statement is wrong or you couldn’t check it, and explain on the next page.")
+      .setTitle("Tick each statement you checked and found right (" + page.title + ")")
+      .setHelpText("Leave a box empty if the statement is wrong or you couldn’t check it, and explain at the bottom of this page.")
       .setChoiceValues(page.statements);
     page.questions.forEach((question) => form.addParagraphTextItem().setTitle(question));
+    form
+      .addMultipleChoiceItem()
+      .setTitle("Your decision: " + page.title)
+      .setHelpText("Choose “Approved” only if you’re happy for your name and review date to appear on this page.")
+      .setChoiceValues(["Approved", "Approve after the fixes below", "Not approved", "I didn’t review this one"])
+      .setRequired(true);
+    form
+      .addParagraphTextItem()
+      .setTitle("What is wrong or missing? (" + page.title + ")")
+      .setHelpText("For each problem, give the sentence, the correction, and the VA page or regulation that supports it.");
+    if (i === FIRST_HALF - 1) halfway = form.addMultipleChoiceItem().setTitle("You’re halfway. What would you like to do next?").setRequired(true);
     return breakItem;
   });
 
-  // Every guide page leads here.
-  const decisionPage = form
-    .addPageBreakItem()
-    .setTitle("Your decision")
-    .setHelpText("This is for the page you just reviewed. Choose “Approved” only if you’re happy for your name and today’s date to appear on it.");
-  form
-    .addMultipleChoiceItem()
-    .setTitle("Decision")
-    .setChoiceValues(["Approved", "Approve after the fixes below", "Not approved"])
-    .setRequired(true);
-  form
-    .addParagraphTextItem()
-    .setTitle("What is wrong or missing?")
-    .setHelpText(
-      "For each problem, give the sentence, the correction, and the VA page or regulation that supports it. Look out for rules that have changed, common exceptions we left out, anything that sounds like a promise, advice you wouldn’t give a veteran, and wording that makes the site look like part of VA."
-    );
-
-  // A page break's setGoToPage() decides where the page BEFORE it leads.
-  guidePages[0].setGoToPage(FormApp.PageNavigationType.SUBMIT); // "My details" ends the form
-  guidePages.slice(1).forEach((breakItem) => breakItem.setGoToPage(decisionPage));
-
-  picker.setChoices(
-    [picker.createChoice(DETAILS_CHOICE, detailsPage)].concat(PAGES.map((page, i) => picker.createChoice("Review: " + page.title, guidePages[i])))
-  );
+  const range = (from, to) => PAGES.slice(from, to).map((page) => page.title).join(", ");
+  start.setChoices([
+    start.createChoice("All " + total + " pages", guidePages[0]),
+    start.createChoice("First half: " + range(0, FIRST_HALF), guidePages[0]),
+    start.createChoice("Second half: " + range(FIRST_HALF, total), guidePages[FIRST_HALF]),
+  ]);
+  halfway.setChoices([
+    halfway.createChoice("Submit now (I’m reviewing the first half only)", FormApp.PageNavigationType.SUBMIT),
+    halfway.createChoice("Continue to the second half", guidePages[FIRST_HALF]),
+  ]);
 
   if (form.supportsAdvancedResponderPermissions()) form.setPublished(true);
 
   Logger.log("Link for the reviewer: " + form.getPublishedUrl());
   Logger.log("Link for you, to edit the form and read answers: " + form.getEditUrl());
+  Logger.log("BEFORE YOU SEND IT: open the edit link, choose Published, then Manage, and set General access to Anyone with the link. Then open the other link in a private window. It must open without asking for a sign-in.");
 }

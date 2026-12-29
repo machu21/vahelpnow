@@ -83,7 +83,7 @@ describe("structured data", () => {
       expect(crumbs.map((crumb) => crumb.position)).toEqual([1, 2, 3]);
       expect(crumbs.at(-1)?.item).toBe(url);
       expect(Boolean(byType(data, "FAQPage")), guide.slug).toBe(guide.faqs.length > 0);
-      for (const link of urlsIn(data).filter((value) => value !== "https://schema.org" && !value.startsWith("https://www.va.gov/") && !value.startsWith("https://www.ecfr.gov/"))) {
+      for (const link of urlsIn(data).filter((value) => value !== "https://schema.org" && !/^https:\/\/(www\.va|benefits\.va|www\.ecfr)\.gov\//.test(value))) {
         expect(link.startsWith(SITE.url), `${guide.slug}: ${link}`).toBe(true);
       }
     }

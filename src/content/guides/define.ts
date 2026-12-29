@@ -6,6 +6,9 @@ import type { Guide, Source } from "@/types/domain";
 /** Spread into every new page. A reviewer's sign-off replaces it with their slug, the date and `status: "reviewed"`. */
 export const DRAFT = { status: "draft", reviewerSlug: null, reviewedOn: null } as const;
 
+/** Spread into a page that a reviewer in `src/content/reviewers.ts` has approved. */
+export const reviewedBy = (reviewerSlug: string, reviewedOn: string) => ({ status: "reviewed", reviewerSlug, reviewedOn }) as const;
+
 type GuideInput = Omit<Guide, "sources"> & {
   /** Pages used only by the questions. Section sources are collected automatically. */
   readonly faqSources?: readonly Source[];

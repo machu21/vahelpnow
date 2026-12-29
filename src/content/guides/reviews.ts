@@ -1,4 +1,4 @@
-import { defineGuide, DRAFT } from "./define";
+import { defineGuide, reviewedBy } from "./define";
 import { SOURCES as S } from "./sources";
 
 /** What to do after a decision you disagree with: the overview, then one guide per option. */
@@ -55,7 +55,8 @@ export const REVIEW_GUIDES = [
         heading: "Deadlines",
         paragraphs: [
           "The clock starts on the date printed on your decision letter, not the day it arrives. Most VA benefits give you 1 year to ask for a Higher-Level Review or a Board Appeal. Some have shorter limits, so check your letter: it states your deadline.",
-          "After 1 year has passed, a Supplemental Claim is the only option left.",
+          "After 1 year has passed, a Supplemental Claim is the only one of the three still open to you.",
+          "There is one narrow exception outside these options. You can ask VA at any time to correct a clear and unmistakable error in a final decision. VA's rules call this a very specific and rare kind of error: it has to be plain that the result would have been different without it. Get help from an accredited representative before you try this.",
         ],
         table: {
           caption: "Time limits, counted from the date on the decision letter",
@@ -69,7 +70,7 @@ export const REVIEW_GUIDES = [
           ],
         },
         note: "A contested claim is when you and someone else claim a benefit that only one person can have. A Board Appeal is the only option for those.",
-        sources: [S.reviewFaq, S.choosingReview, S.afterBoard, S.boardAppeal],
+        sources: [S.reviewFaq, S.choosingReview, S.afterBoard, S.boardAppeal, S.clearError],
       },
       {
         heading: "Changing your mind",
@@ -136,9 +137,9 @@ export const REVIEW_GUIDES = [
       },
     ],
     related: ["supplemental-claim", "higher-level-review", "board-appeal", "disability-compensation"],
-    ...DRAFT,
+    ...reviewedBy("jose-mendoza", "2026-12-29"),
     publishedOn: "2026-11-26",
-    updatedOn: "2026-12-28",
+    updatedOn: "2026-12-30",
   }),
   defineGuide({
     slug: "supplemental-claim",
@@ -260,8 +261,7 @@ export const REVIEW_GUIDES = [
       },
     ],
     related: ["decision-reviews", "higher-level-review", "va-disability-rating-increase"],
-    ...DRAFT,
-    unlisted: true,
+    ...reviewedBy("jose-mendoza", "2026-12-29"),
     publishedOn: "2026-12-28",
     updatedOn: "2026-12-28",
   }),
@@ -339,6 +339,24 @@ export const REVIEW_GUIDES = [
         sources: [S.higherLevel],
       },
       {
+        heading: "How to get a representative",
+        paragraphs: [
+          "You can ask for a review on your own. An accredited representative can also request it for you and speak at the informal conference. VA doesn't assign you one, so you choose.",
+        ],
+        steps: [
+          { title: "Pick the type", body: "Accredited VSO representatives are always free for VA benefit claims. Accredited attorneys and claims agents can charge fees, so ask about the amount and how it is paid." },
+          { title: "Contact them first", body: "Ask whether they can take your case. With a VSO, also ask which organization to name on the form." },
+          { title: "Fill out the right form", body: "Use VA Form 21-22 for a VSO, or VA Form 21-22a for an attorney or claims agent. You both sign it." },
+          { title: "Send it to VA", body: "Use VA's online tool, upload it through AccessVA, mail it, or take it to a VA regional office." },
+        ],
+        note: "If you already have a representative, a new appointment replaces them.",
+        links: [
+          { label: "Find free help", href: "/free-help" },
+          { label: "Find a representative in your state", href: "/accredited-representatives" },
+        ],
+        sources: [S.accredited, S.accreditedFaq, S.higherLevel],
+      },
+      {
         heading: "Possible results",
         paragraphs: ["VA sends you a new decision letter whatever the result. There are three possible outcomes."],
         bullets: [
@@ -382,10 +400,9 @@ export const REVIEW_GUIDES = [
     ],
     faqSources: [S.afterReviewRequest],
     related: ["decision-reviews", "supplemental-claim", "board-appeal"],
-    ...DRAFT,
-    unlisted: true,
+    ...reviewedBy("jose-mendoza", "2026-12-29"),
     publishedOn: "2026-12-28",
-    updatedOn: "2026-12-28",
+    updatedOn: "2026-12-30",
   }),
   defineGuide({
     slug: "board-appeal",
@@ -473,7 +490,7 @@ export const REVIEW_GUIDES = [
       {
         heading: "After the Board decides",
         paragraphs: [
-          "Sometimes the Board sends a case back to VA for more evidence or another step. This is called a remand. For decisions dated on or after February 19, 2019, VA then makes the final decision and tells you the result. The case doesn't return to the Board.",
+          "Sometimes the Board sends a case back to VA for more evidence or another step. This is called a remand. For decisions dated on or after February 19, 2019, VA then makes a new decision and tells you the result. The case doesn't return to the Board on its own. If you disagree with the new decision, you can ask for a review of it, within the deadline in the letter.",
           "If you disagree with the Board's decision, you have two options.",
         ],
         bullets: [
@@ -482,7 +499,7 @@ export const REVIEW_GUIDES = [
         ],
         note: "Put the 120-day date in your calendar when the letter arrives. It is much shorter than the 1-year limits earlier in the process.",
         links: [{ label: "Compare all your review options", href: "/guides/decision-reviews" }],
-        sources: [S.reviewFaq, S.afterBoard, S.boardAppeal],
+        sources: [S.reviewFaq, S.afterBoard, S.boardAppeal, S.reviewRules],
       },
     ],
     faqs: [
@@ -505,9 +522,8 @@ export const REVIEW_GUIDES = [
     ],
     faqSources: [S.accredited],
     related: ["decision-reviews", "supplemental-claim", "higher-level-review"],
-    ...DRAFT,
-    unlisted: true,
+    ...reviewedBy("jose-mendoza", "2026-12-29"),
     publishedOn: "2026-12-28",
-    updatedOn: "2026-12-28",
+    updatedOn: "2026-12-30",
   }),
 ];
