@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { RATES_2026 } from "@/content/rates/2026";
 import { RATES_2027 } from "@/content/rates/2027";
+import { PRIMARY_NAV } from "@/content/navigation";
 import { CURRENT_RATES } from "@/content/rates/current";
 import { DEPENDENT_RATINGS, DEPENDENT_STATUSES } from "@/content/rates/types";
 import { cellNote, combineRatings, estimateMonthlyPayment, formatUsd, veteranAloneRates, type Household } from "@/services/va-math";
@@ -122,6 +123,8 @@ describe("2027 rates against 2026 (transcription check)", () => {
 
   it("is the current table", () => {
     expect(CURRENT_RATES).toBe(RATES_2027);
+    // The menu label is typed by hand: it must name the same year.
+    expect(PRIMARY_NAV.find((item) => item.href === "/rates/disability-compensation")?.label).toBe(`${CURRENT_RATES.year} rates`);
   });
 
   it("raises every amount by the same percentage, apart from noted cells", () => {
@@ -139,16 +142,16 @@ describe("2027 rates against 2026 (transcription check)", () => {
     }
   });
 
+  it("uses the amount VA corrected for 80% with 1 parent, with no caution left", () => {
+    // VA first printed 2,383.83, then corrected it. Every 80% row adds $146 per parent.
+    expect(estimateMonthlyPayment(80, { ...alone, parents: 1 }, RATES_2027)).toMatchObject({ monthly: 2323.83, notes: [] });
+    expect(RATES_2027.cellNotes).toEqual([]);
+  });
+
   it("shows the caution with any estimate that uses a noted cell", () => {
-    expect(RATES_2027.cellNotes.length).toBeGreaterThan(0);
-    for (const entry of RATES_2027.cellNotes) {
-      const parents = entry.status.endsWith("2_parents") ? 2 : entry.status.endsWith("1_parent") ? 1 : 0;
-      const household: Household = { ...alone, spouse: entry.status.includes("spouse"), parents, childrenUnder18: entry.status.startsWith("child") ? 1 : 0 };
-      const estimate = estimateMonthlyPayment(entry.rating, household, RATES_2027);
-      expect(estimate.monthly).toBe(RATES_2027.byStatus[entry.rating][entry.status]);
-      expect(estimate.notes).toContain(entry.note);
-    }
-    expect(estimateMonthlyPayment(80, alone, RATES_2027).notes).toEqual([]);
+    const noted = { ...RATES_2027, cellNotes: [{ rating: 80, status: "1_parent", note: "Check this amount with VA." }] } as const;
+    expect(estimateMonthlyPayment(80, { ...alone, parents: 1 }, noted).notes).toContain("Check this amount with VA.");
+    expect(estimateMonthlyPayment(80, alone, noted).notes).toEqual([]);
   });
 });
 

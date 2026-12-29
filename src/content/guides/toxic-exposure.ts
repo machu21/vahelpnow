@@ -20,8 +20,8 @@ export const TOXIC_EXPOSURE_GUIDES = [
       {
         heading: "What \"presumptive\" means",
         paragraphs: [
-          "Most disability claims need proof that your service caused the condition. For some conditions, VA assumes that link. It calls these presumptive conditions. You still need a diagnosis, and you still need to have served in one of the places and times on VA's lists.",
-          "The PACT Act is a 2022 law that made those lists longer. Its full name is the Sergeant First Class Heath Robinson Honoring our Promise to Address Comprehensive Toxics Act. VA added more conditions in January 2025 for other exposures, including fine particulate matter.",
+          "Most disability claims need proof that your service caused the condition. For some conditions, VA assumes that link. It calls these presumptive conditions. In most cases you still need a diagnosis, and you always need to have served in one of the places and times on VA's lists.",
+          "The PACT Act is a 2022 law that made those lists longer. Its full name is the Sergeant First Class Heath Robinson Honoring our Promise to Address Comprehensive Toxics Act. VA added more conditions in January 2025 for other exposures, including fine particulate matter. They are included in the burn pit lists below.",
         ],
         sources: [S.pact, S.burnPits],
       },
@@ -106,6 +106,39 @@ export const TOXIC_EXPOSURE_GUIDES = [
         sources: [S.pact],
       },
       {
+        heading: "Gulf War illness",
+        paragraphs: [
+          "Some veterans who served in the Gulf War region have symptoms that doctors can't fully explain. VA presumes these are linked to service if you served in a listed place on or after August 2, 1990 and have been ill for at least 6 months. They can be diagnosed at any time after you leave.",
+        ],
+        bullets: [
+          "Chronic fatigue syndrome",
+          "Fibromyalgia",
+          "Functional gastrointestinal disorders",
+          "Medically unexplained chronic multisymptom illness",
+          "Other undiagnosed illnesses, with signs such as muscle and joint pain, headaches, or heart and blood vessel symptoms",
+        ],
+        note: "The places include Afghanistan, Bahrain, Egypt, Iraq, Israel, Jordan, Kuwait, Oman, Qatar, Saudi Arabia, Syria, Turkey, the United Arab Emirates and nearby waters. The airspace doesn't count for some of them. VA also presumes some infectious diseases, such as malaria and West Nile virus, and most of those have a 1-year limit.",
+        sources: [S.gulfWar],
+      },
+      {
+        heading: "Camp Lejeune water",
+        paragraphs: [
+          "VA also has a presumption for contaminated drinking water at Marine Corps Base Camp Lejeune and Marine Corps Air Station New River, in North Carolina. It applies if you served there for at least 30 days in total between August 1, 1953 and December 31, 1987, you didn't receive a dishonorable discharge, and you have one of these eight conditions.",
+        ],
+        bullets: [
+          "Adult leukemia",
+          "Aplastic anemia and other myelodysplastic syndromes",
+          "Bladder cancer",
+          "Kidney cancer",
+          "Liver cancer",
+          "Multiple myeloma",
+          "Non-Hodgkin's lymphoma",
+          "Parkinson's disease",
+        ],
+        note: "When you file, say that you are applying for a Camp Lejeune presumptive condition. VA has a separate, longer list for health care, and may also pay some care costs for family members who lived there.",
+        sources: [S.lejeune],
+      },
+      {
         heading: "How to claim",
         paragraphs: ["What you file depends on where you are with VA today."],
         table: {
@@ -178,6 +211,6 @@ export const TOXIC_EXPOSURE_GUIDES = [
     ...DRAFT,
     unlisted: true,
     publishedOn: "2026-12-28",
-    updatedOn: "2026-12-28",
+    updatedOn: "2026-12-30",
   }),
 ];

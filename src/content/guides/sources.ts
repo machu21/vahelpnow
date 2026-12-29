@@ -27,13 +27,24 @@ export const SOURCES = {
   accredited: { title: "Get help from a VA accredited representative or VSO", url: "https://www.va.gov/get-help-from-accredited-representative/" },
   accreditedFaq: { title: "VA accredited representative FAQs", url: "https://www.va.gov/resources/va-accredited-representative-faqs/" },
 
+  // VA's regulations, where VA.gov's pages leave something out
+  bilateral: { title: "38 CFR 4.26: bilateral factor", url: "https://www.ecfr.gov/current/title-38/section-4.26" },
+  secondaryRule: { title: "38 CFR 3.310: secondary conditions and aggravation", url: "https://www.ecfr.gov/current/title-38/section-3.310" },
+  intentRule: { title: "38 CFR 3.155: how to file a claim", url: "https://www.ecfr.gov/current/title-38/section-3.155" },
+  dateRule: { title: "38 CFR 3.400: effective dates", url: "https://www.ecfr.gov/current/title-38/section-3.400" },
+  reexams: { title: "38 CFR 3.327: reexaminations", url: "https://www.ecfr.gov/current/title-38/section-3.327" },
+  stableRatings: { title: "38 CFR 3.344: stabilization of disability evaluations", url: "https://www.ecfr.gov/current/title-38/section-3.344" },
+  keptRatings: { title: "38 CFR 3.951: preservation of disability ratings", url: "https://www.ecfr.gov/current/title-38/section-3.951" },
+
   // Toxic exposure
+  lejeune: { title: "Camp Lejeune water contamination health issues", url: "https://www.va.gov/disability/eligibility/hazardous-materials-exposure/camp-lejeune-water-contamination/" },
+  gulfWar: { title: "Gulf War illnesses linked to Southwest Asia service", url: "https://www.va.gov/disability/eligibility/hazardous-materials-exposure/gulf-war-illness-southwest-asia/" },
   pact: { title: "The PACT Act and your VA benefits", url: "https://www.va.gov/resources/the-pact-act-and-your-va-benefits/" },
   burnPits: { title: "Exposure to burn pits and other specific environmental hazards", url: "https://www.va.gov/disability/eligibility/hazardous-materials-exposure/specific-environmental-hazards/" },
   agentOrange: { title: "Agent Orange exposure and disability compensation", url: "https://www.va.gov/disability/eligibility/hazardous-materials-exposure/agent-orange/" },
 
   // Decision reviews
-  clearError: { title: "38 CFR 3.105: correcting a clear and unmistakable error", url: "https://www.ecfr.gov/current/title-38/section-3.105" },
+  clearError: { title: "38 CFR 3.105: revision of decisions", url: "https://www.ecfr.gov/current/title-38/section-3.105" },
   reviewRules: { title: "38 CFR 3.2500: review of decisions", url: "https://www.ecfr.gov/current/title-38/section-3.2500" },
   decisionReviews: { title: "VA decision reviews and appeals", url: "https://www.va.gov/decision-reviews/" },
   choosingReview: { title: "Choosing a decision review option", url: "https://www.va.gov/resources/choosing-a-decision-review-option/" },

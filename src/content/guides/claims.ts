@@ -42,7 +42,7 @@ export const CLAIM_GUIDES = [
             ["Original", "This is your first disability claim.", "The three points above."],
             ["New", "You have claimed before, and want to add a service-related condition you haven't claimed.", "The same three points, for the new condition."],
             ["Increased", "A condition VA already rated has gotten worse.", "Current evidence that it is worse."],
-            ["Secondary", "A condition VA already rated has caused a new one.", "The new condition, and its link to the rated one."],
+            ["Secondary", "A service-connected condition has caused another one, or made it worse.", "The other condition, and its link to the service-connected one."],
             ["Supplemental", "VA decided against you before, and you have new evidence or the law has changed.", "New and relevant evidence, or that you meet a new presumption."],
           ],
         },
@@ -51,7 +51,7 @@ export const CLAIM_GUIDES = [
           { label: "How secondary claims work", href: "/guides/secondary-service-connection" },
           { label: "How a Supplemental Claim works", href: "/guides/supplemental-claim" },
         ],
-        sources: [S.claimTypes, S.evidence],
+        sources: [S.claimTypes, S.evidence, S.secondaryRule],
       },
       {
         heading: "Evidence checklist",
@@ -117,7 +117,7 @@ export const CLAIM_GUIDES = [
       {
         heading: "What happens after you file",
         paragraphs: [
-          "VA says disability-related claims took an average of 69.5 days to complete in November 2026. Your time depends on the type of claim, how many conditions you claimed, and how long it takes to collect the evidence.",
+          "VA says disability-related claims took an average of 69.5 days to complete in November 2026. It updates that figure often, so check the current one on its page. Your time depends on the type of claim, how many conditions you claimed, and how long it takes to collect the evidence.",
         ],
         steps: [
           { title: "Claim received", body: "You see a message on screen if you filed online. If you mailed it, a letter comes about 1 week, plus mailing time, after VA gets it." },
@@ -133,7 +133,7 @@ export const CLAIM_GUIDES = [
       },
       {
         heading: "Mistakes that cost time",
-        paragraphs: ["Most of these come down to timing or choosing the wrong form."],
+        paragraphs: ["We put this list together from VA's pages. Most of these come down to timing or choosing the wrong form."],
         bullets: [
           "Missing a claim exam. VA says it delays your claim, and VA may decide on the evidence it already has",
           "Waiting to gather everything before you set a start date",
@@ -166,7 +166,7 @@ export const CLAIM_GUIDES = [
     related: ["intent-to-file", "va-claim-exam", "disability-compensation", "decision-reviews"],
     ...DRAFT,
     publishedOn: "2026-11-26",
-    updatedOn: "2026-12-27",
+    updatedOn: "2026-12-30",
   }),
   defineGuide({
     slug: "intent-to-file",
@@ -178,7 +178,7 @@ export const CLAIM_GUIDES = [
       "An intent to file sets a potential start date for your benefits while you prepare your claim.",
       "You have 1 year to complete and file the claim.",
       "Starting a disability or pension form online with a verified VA.gov account does this for you.",
-      "You can have only one active intent to file at a time, and each type of benefit needs its own.",
+      "Each type of benefit needs its own intent to file, and you can have one active at a time for each.",
     ],
     sections: [
       {
@@ -224,6 +224,7 @@ export const CLAIM_GUIDES = [
         heading: "How the 1-year clock works",
         paragraphs: [
           "Once you notify VA, you have 1 year to complete and file your claim. When you file, that intent to file is used up. VA won't apply it to any later claim. Until VA decides the claim, you can still add conditions you want it to consider.",
+          "The limit is one active intent to file for each type of benefit. You can have one for disability compensation and one for pension at the same time. A second one for the same benefit has no effect while the first is still open.",
         ],
         example: {
           title: "two benefits, two dates",
@@ -232,16 +233,16 @@ export const CLAIM_GUIDES = [
             "You send a second intent to file, for pension, on September 1 and apply on November 30. That claim would have an effective date of September 1. The April date has no effect on it.",
           ],
         },
-        sources: [S.intentToFile],
+        sources: [S.intentToFile, S.intentRule],
       },
       {
         heading: "What an earlier date is worth",
         paragraphs: [
           `An earlier effective date can mean more months of back pay. Under the VA rates that took effect on December 1, 2026, a veteran with no dependents is paid ${payAlone(30)} a month at a 30% rating, ${payAlone(50)} at 50% and ${payAlone(70)} at 70%. Every month between your intent to file and your claim could count at the rate for your rating.`,
-          "The date still depends on your facts. VA generally uses the later of two dates: when it got your claim or intent to file, or when your illness or injury began. An intent to file can't move the date to before you had the condition.",
+          "The date still depends on your facts. VA generally uses the later of two dates: when it got your claim or intent to file, or when your illness or injury began. So an intent to file can't move the date to before you had the condition.",
         ],
         links: [{ label: "See every VA rate", href: "/rates/disability-compensation" }],
-        sources: [S.rates, S.effectiveDates, S.intentToFile],
+        sources: [S.rates, S.effectiveDates, S.dateRule, S.intentRule],
       },
       {
         heading: "Common mistakes",
@@ -267,7 +268,7 @@ export const CLAIM_GUIDES = [
       },
       {
         question: "Can I have more than one intent to file?",
-        answer: "Only one can be active at a time. If you plan to claim a second type of benefit, such as pension after disability compensation, VA says you must submit a new one for that benefit.",
+        answer: "Yes, for different types of benefit. You can have one for disability compensation and another for pension, and VA says each benefit needs its own. For the same benefit, only one can be active at a time.",
       },
       {
         question: "Does an intent to file mean my claim will be approved?",
@@ -277,7 +278,7 @@ export const CLAIM_GUIDES = [
     related: ["how-to-file-a-va-disability-claim", "disability-compensation", "supplemental-claim"],
     ...DRAFT,
     publishedOn: "2026-11-26",
-    updatedOn: "2026-12-27",
+    updatedOn: "2026-12-30",
   }),
   defineGuide({
     slug: "va-claim-exam",
@@ -340,7 +341,7 @@ export const CLAIM_GUIDES = [
           "Think about how each condition affects you. The questions are often taken from VA's Disability Benefits Questionnaire for that condition, which you can read on VA.gov",
           "Arrange childcare if you need it. The conversation may cover sensitive topics",
         ],
-        note: "Describe your condition as it is. You don't need to play it down, and you shouldn't overstate it. The examiner compares what you say with your records.",
+        note: "Describe your condition as it is. You don't need to play it down, and you shouldn't overstate it. The examiner reviews your records too.",
         sources: [S.claimExam],
       },
       {
@@ -403,7 +404,7 @@ export const CLAIM_GUIDES = [
     related: ["how-to-file-a-va-disability-claim", "disability-compensation", "decision-reviews"],
     ...DRAFT,
     publishedOn: "2026-11-26",
-    updatedOn: "2026-12-27",
+    updatedOn: "2026-12-30",
   }),
   defineGuide({
     slug: "va-disability-rating-increase",
@@ -416,6 +417,7 @@ export const CLAIM_GUIDES = [
       "Send current evidence. VA asks for at least one of these: medical records or a medical opinion, or a statement from someone who knows your condition.",
       "File within 1 year of the date your evidence shows it got worse, and your pay can go back to that date.",
       "Raising one rating doesn't always raise your combined rating.",
+      "VA can lower a rating if a condition has improved, but it has to warn you before it cuts your pay.",
     ],
     sections: [
       {
@@ -428,7 +430,7 @@ export const CLAIM_GUIDES = [
             ["A rated condition has gotten worse", "A claim for increased compensation"],
             ["You think VA made an error in a decision from the last year, and you have no new evidence", "A Higher-Level Review"],
             ["VA denied or decided a claim, and you have new and relevant evidence", "A Supplemental Claim"],
-            ["A rated condition has caused a new one", "A secondary claim"],
+            ["A rated condition has caused another one, or made it worse", "A secondary claim"],
             ["Service-connected conditions keep you from holding a steady job", "Individual Unemployability"],
             ["You are recovering from surgery or a long hospital stay for a rated condition", "A temporary 100% rating"],
           ],
@@ -438,7 +440,7 @@ export const CLAIM_GUIDES = [
           { label: "How secondary claims work", href: "/guides/secondary-service-connection" },
           { label: "Compare your decision review options", href: "/guides/decision-reviews" },
         ],
-        sources: [S.claimTypes, S.supplemental, S.choosingReview, S.evidence],
+        sources: [S.claimTypes, S.supplemental, S.choosingReview, S.evidence, S.secondaryRule],
       },
       {
         heading: "The evidence to send",
@@ -500,6 +502,25 @@ export const CLAIM_GUIDES = [
         sources: [S.ratings, S.rates],
       },
       {
+        heading: "Can VA lower a rating instead?",
+        paragraphs: [
+          "It can. When you ask for an increase, VA looks at how severe the condition is now. If the evidence shows it has improved, VA can propose a lower rating. VA can also schedule an exam to check a rating when you haven't asked for anything.",
+          "Its rules include some protections.",
+        ],
+        table: {
+          caption: "Protections in VA's rules",
+          columns: ["Your situation", "What the rules say"],
+          rows: [
+            ["A lower rating would cut what VA pays you now", "VA has to send you the proposal and its reasons first. You get 60 days to send evidence, and 30 days to ask for a hearing"],
+            ["Your rating has stayed the same for 5 years or more", "VA has to look at your whole medical history. For conditions that come and go, it generally can't rely on a single exam"],
+            ["A condition has been rated at or above a level for 20 years or more", "VA can't lower it below that level, unless the rating was based on fraud"],
+          ],
+        },
+        note: "If you aren't sure how your evidence looks, ask an accredited VSO representative to go over your file before you ask for an increase. That help is free.",
+        links: [{ label: "Find free help", href: "/free-help" }],
+        sources: [S.reexams, S.clearError, S.stableRatings, S.keptRatings, S.accredited],
+      },
+      {
         heading: "Two related benefits",
         paragraphs: [
           "Individual Unemployability pays at the 100% rate if service-connected conditions keep you from holding a job that supports you. You need one condition rated at least 60%, or two or more with one at 40% and a combined rating of at least 70%. In some cases VA accepts lower ratings. Your rating itself doesn't change. The forms are VA Form 21-8940 and VA Form 21-4192.",
@@ -531,17 +552,17 @@ export const CLAIM_GUIDES = [
     ...DRAFT,
     unlisted: true,
     publishedOn: "2026-12-27",
-    updatedOn: "2026-12-27",
+    updatedOn: "2026-12-30",
   }),
   defineGuide({
     slug: "secondary-service-connection",
     kind: "guide",
     title: "VA secondary conditions: how these claims work",
-    summary: "What a secondary claim is, how to show that a rated condition caused a new one, and how a second rating changes your combined total.",
+    summary: "What a secondary claim is, how to show that one condition caused or worsened another, and how a second rating changes your combined total.",
     category: "claims",
     keyPoints: [
-      "A secondary claim is for a new condition linked to one VA has already connected to your service.",
-      "You need to show two things: the new condition, and the link to the rated one.",
+      "A secondary claim is for a condition that a service-connected one caused or made worse.",
+      "You need to show two things: the other condition, and the link to the service-connected one.",
       "VA usually needs medical records or a medical opinion for the link.",
       "You file it on the same form as any disability claim, VA Form 21-526EZ.",
     ],
@@ -551,8 +572,9 @@ export const CLAIM_GUIDES = [
         paragraphs: [
           "Sometimes one condition leads to another. If VA has already connected the first to your service, you can claim the second as a secondary service-connected condition. You don't have to show that the new condition itself began in service.",
           "VA gives two examples. A veteran with a service-connected knee injury develops arthritis caused by that injury. A veteran whose high blood pressure VA has already connected to service develops heart disease caused by it.",
+          "VA's rules also cover a condition that your service-connected one didn't cause but did make worse. VA calls this aggravation.",
         ],
-        sources: [S.claimTypes],
+        sources: [S.claimTypes, S.secondaryRule],
       },
       {
         heading: "What you need to show",
@@ -568,12 +590,12 @@ export const CLAIM_GUIDES = [
         heading: "Showing the link",
         paragraphs: [
           "The link is the center of a secondary claim. A diagnosis shows what you have. It doesn't show why you have it.",
-          "Ask the provider who treats the new condition whether, in their medical opinion, your rated condition caused it. If they agree, ask them to put it in writing and explain why. These questions can help you prepare.",
+          "Ask the provider who treats the new condition whether, in their medical opinion, your rated condition caused it or made it worse. If they agree, ask them to put it in writing and explain why. These questions can help you prepare.",
         ],
         bullets: [
           "Do your records name both conditions, with dates?",
           "Which came first?",
-          "Does a provider say in writing that one caused the other, and give the reason?",
+          "Does a provider say in writing that one caused or worsened the other, and give the reason?",
           "Is there another possible cause in your records, and has the provider addressed it?",
           "Can someone close to you describe what changed, and when?",
         ],
@@ -582,25 +604,54 @@ export const CLAIM_GUIDES = [
         sources: [S.evidence, S.claimExam, S.fullyDeveloped],
       },
       {
+        heading: "If it was made worse, not caused",
+        paragraphs: [
+          "Some conditions begin for another reason, then get worse because of a service-connected one. VA can connect that increase to your service. It doesn't count the part you already had, or the part that would have come with time anyway.",
+          "VA needs a baseline to measure from: medical evidence of how severe the condition was before it got worse. If there is none, VA can use the earliest records from between that point and now. Without a baseline, its rules say it won't accept that the condition was made worse. These records help.",
+        ],
+        bullets: [
+          "Dated records from before the condition got worse",
+          "Recent records that show how severe it is now",
+          "A medical opinion that the service-connected condition made it worse, beyond its natural progress, with the reasons",
+        ],
+        example: {
+          title: "how VA works out the increase",
+          paragraphs: [
+            "Say VA would have rated a condition at 10% before it got worse, and at 30% now. None of the change is natural progress. VA takes 10 from 30, so the level of aggravation is 20%.",
+            "We made up these numbers to show the rule.",
+          ],
+        },
+        sources: [S.secondaryRule],
+      },
+      {
         heading: "When VA may assume the link",
         paragraphs: [
-          "There is one case where VA may conclude there is a link even without evidence of it. It applies if you have a service-connected amputation of one lower limb at or above the knee, or of both lower limbs at or above the ankles, and your new condition is cardiovascular.",
-          "This is different from a presumptive condition, where VA assumes that your service itself caused an illness.",
+          "VA's rules name two situations where it links a second condition to a service-connected one without the usual proof. For a brain injury, VA does this unless there is clear evidence against it.",
         ],
+        table: {
+          caption: "Conditions VA links to another service-connected condition",
+          columns: ["Service-connected condition", "What VA links to it"],
+          rows: [
+            ["Amputation of one lower limb at or above the knee, or of both at or above the ankles", "Heart disease and other cardiovascular disease"],
+            ["Moderate or severe traumatic brain injury (TBI)", "Parkinson's disease and parkinsonism; unprovoked seizures; certain dementias within 15 years; depression within 3 years; hormone deficiency from changes to the hypothalamus or pituitary gland, within 12 months"],
+            ["Mild TBI", "Depression within 12 months"],
+          ],
+        },
+        note: "This is different from a presumptive condition, where VA assumes that your service itself caused an illness.",
         links: [{ label: "Presumptive conditions and the PACT Act", href: "/guides/pact-act" }],
-        sources: [S.evidence, S.eligibility],
+        sources: [S.secondaryRule, S.evidence, S.eligibility],
       },
       {
         heading: "How to file",
         paragraphs: [
-          "Use VA Form 21-526EZ, online or on paper, and say which rated condition you believe caused the new one. Starting the form online with a verified account sets your potential start date. If you use paper, an intent to file does the same.",
+          "Use VA Form 21-526EZ, online or on paper, and say which rated condition you believe caused the other one or made it worse. Starting the form online with a verified account sets your potential start date. If you use paper, an intent to file does the same.",
           "Pick the right route first. The table shows claims that are easy to confuse.",
         ],
         table: {
           caption: "Secondary claims and their neighbors",
           columns: ["What happened", "Claim type"],
           rows: [
-            ["A rated condition caused a new condition", "Secondary claim"],
+            ["A rated condition caused another condition, or made it worse", "Secondary claim"],
             ["A rated condition got worse", "Increased claim"],
             ["A condition you never claimed began in service", "New claim"],
             ["VA already denied this secondary condition, and you now have new and relevant evidence", "Supplemental Claim"],
@@ -649,14 +700,14 @@ export const CLAIM_GUIDES = [
       },
       {
         question: "Can I file a secondary claim before the first condition is rated?",
-        answer: "A secondary claim depends on a disability VA has already determined is service connected. If VA hasn't decided the first condition yet, ask an accredited VSO representative how to list both. Their help is free.",
+        answer: "You can list both conditions on the same form. VA can only connect the second one as secondary if it connects the first one to your service. An accredited VSO representative can check how you list them, for free.",
       },
     ],
-    faqSources: [S.accredited],
+    faqSources: [S.accredited, S.secondaryRule, S.howToFile],
     related: ["how-to-file-a-va-disability-claim", "va-disability-rating-increase", "supplemental-claim"],
     ...DRAFT,
     unlisted: true,
     publishedOn: "2026-12-27",
-    updatedOn: "2026-12-27",
+    updatedOn: "2026-12-30",
   }),
 ];

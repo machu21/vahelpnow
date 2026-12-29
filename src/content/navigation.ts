@@ -2,7 +2,7 @@ export const PRIMARY_NAV = [
   { href: "/benefits", label: "Benefits" },
   { href: "/guides", label: "Guides" },
   { href: "/tools/va-disability-calculator", label: "Disability calculator" },
-  { href: "/rates/disability-compensation", label: "2026 rates" },
+  { href: "/rates/disability-compensation", label: "2027 rates" },
   { href: "/accredited-representatives", label: "Find a rep" },
   { href: "/free-help", label: "Free help" },
 ] as const;

@@ -46,7 +46,7 @@ export const BENEFIT_HUBS = [
         heading: "Conditions VA covers",
         paragraphs: [
           "Both physical and mental health conditions count. VA's examples include chronic back pain with a diagnosed back disability, breathing problems from a lung condition, severe hearing loss, loss of range of motion, scar tissue, ulcers, anxiety, depression, posttraumatic stress disorder (PTSD), traumatic brain injury, conditions related to military sexual trauma, and cancers caused by toxic exposure.",
-          "For presumptive conditions, VA assumes that service was the cause. You only have to meet the service requirements. There are three groups.",
+          "For presumptive conditions, VA assumes that service was the cause. You still need medical evidence of the condition, and you have to meet the service requirements, but you don't have to prove the link. There are three groups.",
         ],
         bullets: [
           "Certain chronic illnesses that appear within 1 year after discharge, such as high blood pressure, arthritis, diabetes or peptic ulcers",
@@ -54,7 +54,7 @@ export const BENEFIT_HUBS = [
           "Illnesses caused by time as a prisoner of war",
         ],
         links: [{ label: "The PACT Act and presumptive conditions", href: "/guides/pact-act" }],
-        sources: [S.eligibility, S.firstYear],
+        sources: [S.eligibility, S.firstYear, S.burnPits],
       },
       {
         heading: "How VA sets a rating",
@@ -87,8 +87,9 @@ export const BENEFIT_HUBS = [
             ["70% and 50%", "120", "85", "90%"],
           ],
         },
+        note: "There is an extra step if you have compensable ratings in both arms, both legs or paired muscles. VA combines those first and adds 10% of that value, then combines the rest. This is the bilateral factor. VA leaves it out if that gives you a better result. Our calculator doesn't include it, so your real rating could be higher.",
         links: [{ label: "Work out your own combined rating", href: "/tools/va-disability-calculator" }],
-        sources: [S.ratings],
+        sources: [S.ratings, S.bilateral],
       },
       {
         heading: "What it pays",
@@ -178,7 +179,7 @@ export const BENEFIT_HUBS = [
     related: ["how-to-file-a-va-disability-claim", "intent-to-file", "va-claim-exam", "va-disability-rating-increase", "health-care"],
     ...DRAFT,
     publishedOn: "2026-11-26",
-    updatedOn: "2026-12-28",
+    updatedOn: "2026-12-30",
   }),
   defineGuide({
     slug: "health-care",

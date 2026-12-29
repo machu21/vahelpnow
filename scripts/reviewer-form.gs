@@ -144,11 +144,11 @@ const PAGES = [
       ["VA’s table", "https://www.va.gov/disability/compensation-rates/veteran-rates/"],
     ],
     statements: [
-      "Every amount matches VA’s table, effective December 1, 2026. Ours was copied on December 9, 2026.",
+      "Every amount matches VA’s table, effective December 1, 2026. We last compared every amount on December 30, 2026.",
       "The added amounts for more children, children in school and a spouse who gets Aid and Attendance match too.",
     ],
     questions: [
-      "VA shows $2,383.83 for 80% with one parent, but the pattern in its other 80% rows points to $2,323.83. We show VA’s figure with a caution. Has VA corrected it?",
+      "VA corrected one amount in December 2026: 80% with one parent is now $2,323.83, not $2,383.83. Does our table show the corrected amount?",
     ],
   },
   {

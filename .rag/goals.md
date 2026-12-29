@@ -42,7 +42,7 @@ Status: `[ ]` open · `[~]` in progress · `[x]` done and passed the Test Engine
 - [ ] Directory: create a Vercel deploy hook, set `VERCEL_DEPLOY_HOOK_URL` and `CRON_SECRET`; confirm VA's download works from Vercel's build servers
 - [ ] Counsel: confirm republishing VA's accreditation lists (names, cities, phones) and the removal process
 - [x] Replace the 2026 rate table with VA's December 1, 2026 ("2027") rates: `rates/2027.ts`, copied 2026-12-09, checked against 2026 by COLA (ADR-015)
-- [ ] Reviewer verifies the 2027 rate table and sets `verifiedBy`. Ask VA about 80% "with 1 parent" ($2,383.83 printed; the $146-per-parent pattern gives $2,323.83); re-copy if VA corrects it
+- [ ] Reviewer verifies the 2027 rate table and sets `verifiedBy`. VA corrected 80% "with 1 parent" to $2,323.83; copied 2026-12-30 after comparing all 122 amounts with VA's page
 - [x] Generate images: 7 slots generated with `npm run images:generate`, reviewed by eye, disclosed in the editorial policy (2026-12-01)
 
 ## Content backlog (from the campaign calendar)
@@ -70,6 +70,7 @@ Status: `[ ]` open · `[~]` in progress · `[x]` done and passed the Test Engine
 - [x] Short review form: `scripts/short-review-form.gs`, two questions per guide in two parts of 8 (the client found the longer forms too long and confusing, 2026-12-29). Use this one. In use; first answers 2026-12-29. The detailed checks stay in the longer script and the checklist doc for our own use
 - [x] Review results, part 2 (Jose Mendoza, U.S. Navy veteran, form of 2026-12-29): all 8 pages approved and published 2026-12-30: decision-reviews, supplemental-claim, higher-level-review, board-appeal, health-care, gi-bill (after short classes were added), home-loans, pension. The owner confirmed on 2026-12-30 that he is a Navy veteran and that he checked the pension page
 - [ ] Part 1 of the review (8 pages: disability-compensation, 5 claim guides, pact-act and the 2027 rate table) still needs a veteran or accredited reviewer
+- [x] Known gaps in part 1 fixed before review (2026-12-30): bilateral factor, secondary conditions made worse (38 CFR 3.310), rating reductions and protections, one intent to file per benefit, Gulf War illness and Camp Lejeune, diagnosis wording for presumptive conditions
 - [x] Health copays moved to VA's rates effective January 1, 2027 (page updated by VA 2026-12-28; the amounts we list did not change)
 - [~] Google Form for readers who are not veterans or accredited: `scripts/reader-form.gs` (feedback only, never counts as a review). Routes and links checked with a stand-in, not yet run in Google
 - [ ] Named reviewer signs off each page; only then reapply to AdSense
